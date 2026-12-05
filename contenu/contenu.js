@@ -4,8 +4,8 @@ window.CONTENU = {
   "sousTitre": "Historienne du Grand Schisme d’Occident",
   "image": "images/vierge-au-manteau.jpg",
   "legende": "La Vierge au manteau, Le Puy-en-Velay, vers 1400-1410. Hélène Millet et Claudia Rabel lui ont consacré un livre.",
-  "portrait": "",
-  "portraitLegende": "",
+  "portrait": "images/portrait-helene-millet.jpg",
+  "portraitLegende": "Hélène Millet, à Ducos (Martinique), en 2025.",
   "presentation": "Entre 1378 et 1417, l’Église latine a eu deux papes, puis trois. Comment, et grâce à qui, est-elle redevenue une ? Directrice de recherche au CNRS, Hélène Millet a cherché la réponse dans les archives, auprès des chanoines, des évêques, des ermites et des rois qui s’en sont mêlés.\n\nCe site raconte leur histoire en sept chapitres. Il réunit aussi tous ses travaux, depuis ses premiers articles sur la cathédrale de Laon.",
   "dedicace": "",
   "distinctions": [

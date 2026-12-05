@@ -204,6 +204,7 @@ body[data-page=index] { background: #f5ecd8; }
 .rouleau > .baton:first-child { position: sticky; top: var(--haut-entete, 0px); }
 .rouleau > .baton:first-child::after { content: ""; position: absolute; left: 1.4rem; right: 1.4rem; top: 100%; height: 1.8rem; background: linear-gradient(#6b4a1f66, #6b4a1f00); pointer-events: none; }
 .rouleau .presentation { padding: 3.5rem 0 0; }
+.rouleau .portrait img { border: 4px solid var(--dore); outline: 1px solid var(--dore-fonce); outline-offset: 4px; }
 .baton:first-child { margin-bottom: -1.1rem; }
 .baton:last-child { margin-top: -1.1rem; }
 .depli { display: grid; grid-template-rows: 1fr; }
