@@ -33,11 +33,16 @@ a { color: var(--grenat); text-underline-offset: .18em; text-decoration-thicknes
 .an { font-family: var(--titre); color: var(--grenat); }
 figcaption, .credit { font-size: 1rem; line-height: 1.4; color: var(--doux); }
 
+/* Le bandeau reste visible en haut de l'ecran, sur le fond de la page. */
+html { scroll-padding-top: calc(var(--haut-entete, 0px) + 1rem); }
+.entete { position: sticky; top: 0; z-index: 10; background: inherit; border-bottom: 1px solid var(--filet); }
 .entete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .2rem 2rem; padding: 1.1rem var(--marge); }
 .entete a { color: var(--encre); text-decoration: none; padding: .3rem 0; display: inline-block; }
 .entete .nom { font-family: var(--titre); font-size: 1.6rem; }
 .entete nav { display: flex; flex-wrap: wrap; gap: 0 1.8rem; }
 .entete nav a:hover, .entete nav a[aria-current] { color: var(--grenat); text-decoration: underline; }
+.plein-ecran { font: inherit; font-size: .85em; color: var(--doux); background: none; border: 1px solid var(--filet); padding: .15rem .7rem; cursor: pointer; align-self: center; }
+.plein-ecran:hover { color: var(--grenat); border-color: var(--grenat); }
 .pied { padding: 2rem var(--marge); background: var(--vert); color: #fff; }
 .pied p { margin: 0; }
 
@@ -45,12 +50,6 @@ figcaption, .credit { font-size: 1rem; line-height: 1.4; color: var(--doux); }
 .bouton:hover { background: var(--vert); }
 
 /* Accueil */
-.ouverture > img { width: 100%; height: min(66vh, 60vw); object-fit: cover; object-position: 50% 4%; }
-.ouverture-texte { background: var(--grenat); color: #fff; padding: 1.6rem var(--marge) 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 4rem; }
-.ouverture h1 { font-size: clamp(3.4rem, 9vw, 8rem); line-height: .95; }
-.ouverture p { font-size: 1.5rem; line-height: 1.3; margin-bottom: .9rem; }
-.ouverture .bouton { background: #fff; color: var(--grenat); }
-.ouverture .bouton:hover { background: var(--vert); color: #fff; }
 .presentation { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 3rem 6vw; padding: 5.5rem var(--marge); }
 .presentation .texte { font-size: 1.6rem; line-height: 1.45; max-width: 34em; }
 .presentation.avec-portrait { grid-template-columns: minmax(0, .8fr) minmax(0, 1.3fr); }
@@ -90,7 +89,6 @@ figcaption, .credit { font-size: 1rem; line-height: 1.4; color: var(--doux); }
 .lecture header .an { font-size: 2.4rem; line-height: 1; margin-bottom: .4rem; }
 .lecture h1 { font-size: clamp(2.7rem, 5vw, 4.6rem); }
 .lecture > p { margin-bottom: 1.05em; }
-.lecture header + p::first-letter { font-family: var(--titre); color: var(--grenat); font-size: 4.9em; line-height: .74; float: left; padding: .07em .07em 0 0; }
 .renvois { font-size: 1rem; line-height: 1.35; }
 .lecture .renvois { grid-column: 2; align-self: end; margin-bottom: 1.6em; }
 .lecture > p:has(+ .renvois) { grid-column: 1; }
@@ -169,7 +167,6 @@ figcaption, .credit { font-size: 1rem; line-height: 1.4; color: var(--doux); }
   .chapitre .planche, .vie .planche { position: static; }
   .planche img { margin: 0 auto; max-height: 75vh; } .chapitre .planche figcaption { text-align: left; }
   .presentation { padding-block: 3rem; } .presentation .texte, .titre-page p { font-size: 1.35rem; }
-  .ouverture > img { height: 74vw; }
   .sommaire a { grid-template-columns: 4.6rem minmax(0, 1fr); gap: .2rem 1rem; }
   .sommaire .an, .sommaire .titre { font-size: 1.7rem; } .sommaire .accroche { grid-column: 2; }
   .titre-page { padding-block: 2rem; }
@@ -179,5 +176,84 @@ figcaption, .credit { font-size: 1rem; line-height: 1.4; color: var(--doux); }
   .frise { --nom: 0rem; } .lignee { grid-template-columns: 1fr; margin-top: .8rem; } .lignee h3 { color: var(--doux); font-size: 1.1rem; line-height: 1.2; }
   .regne { font-size: .95rem; } .piste:has(.court) { height: 5.2rem; } .regne.court span { bottom: 3rem; } .regne.commune span { left: auto; right: 0; } .papes input { width: calc(100% + 16px); margin-left: -8px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+/* Style enlumine : accueil et chapitres du recit, d'apres les manuscrits. */
+:root { --parchemin: #f2e5c6; --rubrique: #a3281c; --azur: #1f3f7a; --dore: #c9a13b; --dore-fonce: #94733a; --brunis: #8a632a; }
+.romain { letter-spacing: .06em; }
+.arabe { font-family: Libertine, Palatino, serif; font-size: .5em; color: var(--doux); letter-spacing: 0; }
+/* La lettre peinte : fond d'azur seme de points d'or, cadre dore. */
+.lettrine, [data-page=chapitre] .lecture header + p::first-letter {
+  font-family: var(--titre); color: #f3d27a; border: 3px double var(--dore);
+  background: var(--azur) radial-gradient(circle, #e3bf5c66 .06em, transparent .08em) 0 0 / .32em .32em;
+}
+
+/* Accueil : le parchemin roule */
+body[data-page=index] { background: #f5ecd8; }
+.rouleau { margin: 1.4rem var(--marge) 0; }
+/* Le rouleau : un relief clair au centre, et des fibres qui tournent quand on fait defiler. */
+.baton { position: relative; z-index: 2; height: 2.4rem; margin: 0 -1.4rem; border-radius: 1.2rem; box-shadow: 0 .4rem .7rem #5a3f1a40;
+  background: linear-gradient(#5a3f1aa6, #fff0 32%, #fffc 46%, #fff0 66%, #4a320fb3), repeating-linear-gradient(#0000 0 .4rem, #7a5a2b38 .4rem .55rem, #0000 .55rem .9rem) 0 calc(var(--tour, 0px) * -.35) / 100% .9rem, #dcc28a; }
+/* Le rouleau du haut reste sous le bandeau ; le parchemin s'enroule dessous. */
+.rouleau > .baton:first-child { position: sticky; top: var(--haut-entete, 0px); }
+.rouleau > .baton:first-child::after { content: ""; position: absolute; left: 1.4rem; right: 1.4rem; top: 100%; height: 1.8rem; background: linear-gradient(#6b4a1f66, #6b4a1f00); pointer-events: none; }
+.rouleau .presentation { padding: 3.5rem 0 0; }
+.baton:first-child { margin-bottom: -1.1rem; }
+.baton:last-child { margin-top: -1.1rem; }
+.depli { display: grid; grid-template-rows: 1fr; }
+.feuille { min-height: 0; overflow: hidden; overflow: clip; background: var(--parchemin); box-shadow: inset 0 0 4.5rem #9c7a3c55, inset 0 1.6rem 1.2rem -1.2rem #6b4a1f70, inset 0 -1.6rem 1.2rem -1.2rem #6b4a1f70; }
+.cadre-or { margin: 2.6rem clamp(.9rem, 3vw, 2.6rem); padding: clamp(1.2rem, 3.2vw, 3rem); border: 7px double var(--dore-fonce); }
+.ouverture { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 2rem 4vw; align-items: center; }
+.miniature img { width: 100%; border: 4px solid var(--dore); outline: 1px solid var(--dore-fonce); outline-offset: 4px; }
+.ouverture h1 { font-size: clamp(3rem, 6.6vw, 6.2rem); line-height: 1; }
+.ouverture .lettrine { display: inline-block; width: 1.18em; height: 1.18em; line-height: 1.2em; margin-right: .05em; text-align: center; vertical-align: -.16em; }
+.ouverture p { font-size: 1.6rem; line-height: 1.3; margin: 1.1rem 0 1.5rem; color: var(--rubrique); font-style: italic; }
+.ouverture .bouton { background: none; color: var(--rubrique); border: 1px solid var(--rubrique); }
+.ouverture .bouton:hover { background: var(--rubrique); color: #fff; }
+.rouleau .chapitres { padding: 3.2rem 0 0; }
+.rouleau .chapitres h2 { text-align: center; color: var(--rubrique); font-size: 1.5rem; letter-spacing: .16em; text-transform: uppercase; }
+.rouleau .sommaire a { grid-template-columns: 11rem minmax(0, 1fr) minmax(0, 1fr); border-top: 1px dotted var(--dore-fonce); }
+.rouleau .sommaire .an { font-size: 1.2rem; line-height: 1.6; color: var(--rubrique); }
+.rouleau .sommaire .arabe { display: block; font-size: 1rem; line-height: 1.2; }
+.rouleau .sommaire .titre { font-size: 1.75rem; }
+.deroule .depli { animation: derouler 1.6s cubic-bezier(.3, .1, .2, 1) .25s both; }
+@keyframes derouler { from { grid-template-rows: 0fr; } }
+
+/* Chapitres : une page de manuscrit */
+body[data-page=chapitre] { --page: color-mix(in srgb, var(--fond) 30%, var(--parchemin)); background: var(--page); }
+[data-page=chapitre] main a { color: var(--rubrique); }
+[data-page=chapitre] .regne { border-right-color: var(--page); }
+[data-page=chapitre] .feuille { background: color-mix(in srgb, var(--fond) 14%, var(--parchemin)); }
+/* Dans le rouleau, le cadre d'or tient lieu de marges. */
+.rouleau .chapitre, .rouleau .vie { padding: 0; }
+.rouleau .titre-page { padding: 0 0 2.5rem; }
+.rouleau .titre-page h1 { color: var(--rubrique); }
+.rouleau + * { margin-top: 3rem; }
+.rouleau .planche { top: calc(var(--haut-entete, 0px) + 3rem); }
+.rouleau .planche img { max-height: calc(100vh - var(--haut-entete, 0px) - 7rem); border: 4px solid var(--dore); outline: 1px solid var(--dore-fonce); outline-offset: 4px; }
+[data-page=chapitre] .lecture header .an { color: var(--rubrique); }
+[data-page=chapitre] .lecture h1 { color: var(--rubrique); }
+[data-page=chapitre] .lecture header + p::first-letter { float: left; font-size: 3.4em; line-height: 1; padding: .1em .16em .04em; margin: .12em .18em 0 0; }
+[data-page=chapitre] .renvois a { color: var(--vert); }
+[data-page=chapitre] .suite { background: var(--azur); color: #fff; border-block: 4px double var(--dore); }
+[data-page=chapitre] .suite strong { color: #f3d27a; }
+[data-page=chapitre] .suite:hover { background: var(--rubrique); }
+[data-page=chapitre] .tous-chapitres a[aria-current] { color: var(--encre); }
+
+@media (max-width: 800px) {
+  .entete { padding-block: .5rem; row-gap: 0; }
+  .entete .nom { font-size: 1.35rem; }
+  .entete nav { gap: 0 1.1rem; font-size: 1.05rem; }
+  .plein-ecran { display: none; }
+  .rouleau { margin-top: 1rem; }
+  .rouleau .presentation { padding-top: 2.4rem; }
+  .baton { height: 1.7rem; margin: 0 -.7rem; }
+  .baton:first-child { margin-bottom: -.8rem; } .baton:last-child { margin-top: -.8rem; }
+  .cadre-or { margin: 1.6rem .7rem; border-width: 5px; }
+  .ouverture { grid-template-columns: minmax(0, 1fr); }
+  .ouverture p { font-size: 1.35rem; }
+  .rouleau .sommaire a { grid-template-columns: minmax(0, 1fr); gap: .1rem; }
+  .rouleau .sommaire .an { font-size: 1.1rem; } .rouleau .sommaire .arabe { display: inline; margin-left: .4rem; }
+  .rouleau .sommaire .accroche { grid-column: auto; }
+  .rouleau .titre-page { padding-bottom: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .deroule .depli { animation: none; } }
 @media print { .entete nav, .suite, .papes, .tous-chapitres, .recherche, .pied { display: none; } .chapitre .planche { position: static; } }

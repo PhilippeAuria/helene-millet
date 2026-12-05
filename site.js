@@ -4,39 +4,101 @@
   const C = window.CONTENU;
   const main = document.getElementById("contenu");
   if (!C) { main.textContent = "Le contenu du site est introuvable."; return; }
-  const { echapper, typo, lienSur, sansAccent, paragraphes, separerRenvois, figure } = window.Outils;
-  const page = document.body.dataset.page;
+  const { echapper, typo, lienSur, sansAccent, paragraphes, separerRenvois, figure, romain } = window.Outils;
+  let page = document.body.dataset.page;
+  let surHash = null; // ce que fait la page affichee quand l'adresse change apres #
   const chapitres = C.recit.chapitres;
   const adresse = i => `chapitre.html?n=${i + 1}`;
   const prose = t => paragraphes(t).map(p => `<p>${typo(p)}</p>`).join("");
+  // Les documents s'ouvrent dans un nouvel onglet, le site reste ouvert.
+  const AILLEURS = ' target="_blank" rel="noopener"';
 
   function cadre() {
     const menu = [["recit", "Le récit"], ["bibliotheque", "La bibliothèque"], ["parcours", "Son parcours"]];
     const courant = page === "chapitre" ? "recit" : page;
-    document.querySelector(".entete").innerHTML = `<a class="nom" href="index.html">${typo(C.accueil.nom)}</a><nav aria-label="Pages du site">${menu.map(([p, t]) => `<a href="${p}.html"${p === courant ? ' aria-current="page"' : ""}>${t}</a>`).join("")}</nav>`;
+    const bouton = PleinEcran.possible() ? `<button type="button" class="plein-ecran">${PleinEcran.libelle()}</button>` : "";
+    document.querySelector(".entete").innerHTML = `<a class="nom" href="index.html">${typo(C.accueil.nom)}</a><nav aria-label="Pages du site">${menu.map(([p, t]) => `<a href="${p}.html"${p === courant ? ' aria-current="page"' : ""}>${t}</a>`).join("")}${bouton}</nav>`;
+    document.querySelector(".plein-ecran")?.addEventListener("click", PleinEcran.basculer);
     document.querySelector(".pied").innerHTML = `<p>${typo(C.accueil.nom)}. ${typo(C.accueil.sousTitre)}.</p>`;
   }
 
-  const sommaire = () => `<ol class="sommaire">${chapitres.map((c, i) => `<li><a href="${adresse(i)}"><span class="an">${typo(c.annee)}</span><span class="titre">${typo(c.titre)}</span><span class="accroche">${typo(c.accroche)}</span></a></li>`).join("")}</ol>`;
+  // Le bandeau reste en haut de l'ecran ; on retient sa hauteur pour placer le rouleau dessous.
+  function suivreHauteurEntete() {
+    const entete = document.querySelector(".entete");
+    const hauteur = () => document.documentElement.style.setProperty("--haut-entete", `${entete.offsetHeight}px`);
+    hauteur();
+    if (window.ResizeObserver) new ResizeObserver(hauteur).observe(entete);
+  }
+
+  // Plein ecran : le site occupe tout l'ecran ; Echap ou le meme bouton en fait sortir.
+  const PleinEcran = {
+    possible: () => Boolean(document.fullscreenEnabled || document.webkitFullscreenEnabled),
+    actif: () => Boolean(document.fullscreenElement || document.webkitFullscreenElement),
+    libelle: () => (PleinEcran.actif() ? "Quitter le plein écran" : "Plein écran"),
+    basculer() {
+      const r = document.documentElement;
+      const action = PleinEcran.actif() ? (document.exitFullscreen || document.webkitExitFullscreen).call(document) : (r.requestFullscreen || r.webkitRequestFullscreen).call(r);
+      Promise.resolve(action).catch(() => { /* refuse par le navigateur : on reste comme avant */ });
+    },
+    suivre() {
+      const maj = () => { const b = document.querySelector(".plein-ecran"); if (b) b.textContent = PleinEcran.libelle(); };
+      document.addEventListener("fullscreenchange", maj);
+      document.addEventListener("webkitfullscreenchange", maj);
+    },
+  };
+
+  // L'annee en chiffres romains, a l'encre rouge, suivie de l'annee en chiffres ordinaires.
+  function anneeRomaine(annee) {
+    const r = romain(annee);
+    return r === String(annee).trim() ? typo(annee) : `<span class="romain" aria-hidden="true">${r}</span> <span class="arabe">${typo(annee)}</span>`;
+  }
+
+  const sommaire = (enRomain = false) => `<ol class="sommaire">${chapitres.map((c, i) => `<li><a href="${adresse(i)}"><span class="an">${enRomain ? anneeRomaine(c.annee) : typo(c.annee)}</span><span class="titre">${typo(c.titre)}</span><span class="accroche">${typo(c.accroche)}</span></a></li>`).join("")}</ol>`;
 
   function renvois(liste) {
     if (!liste.length) return "";
     return `<aside class="renvois">${liste.map(p => `<a href="bibliotheque.html#${p.id}"><cite>${typo(p.titre)}</cite>, ${p.annee}</a>`).join("")}</aside>`;
   }
 
+  // Le parchemin ne se deroule qu'a la premiere visite de chaque page.
+  function deroulerUneFois() {
+    const cle = `deroule ${location.pathname}${location.search}`;
+    try {
+      if (sessionStorage.getItem(cle)) return false;
+      sessionStorage.setItem(cle, "1");
+    } catch { /* stockage refuse : on deroule quand meme */ }
+    return true;
+  }
+
+  // Un parchemin roule en haut et en bas, cadre d'or, autour du contenu donne.
+  const rouleau = interieur => `
+      <section class="rouleau${deroulerUneFois() ? " deroule" : ""}">
+        <div class="baton" aria-hidden="true"></div>
+        <div class="depli"><div class="feuille"><div class="cadre-or">${interieur}</div></div></div>
+        <div class="baton" aria-hidden="true"></div>
+      </section>`;
+
+  // Le rouleau du haut tourne quand on fait defiler la page.
+  function faireTourner() {
+    addEventListener("scroll", () => main.querySelector(".rouleau")?.style.setProperty("--tour", `${Math.round(scrollY)}px`), { passive: true });
+  }
+
   function accueil() {
     const a = C.accueil, image = lienSur(a.image);
     const portrait = figure(a.portrait, a.portraitLegende, { classe: "portrait", alt: a.portraitLegende || a.nom });
-    main.innerHTML = `
-      <section class="ouverture">
-        ${image ? `<img src="${echapper(image)}" alt="${echapper(a.legende)}">` : ""}
-        <div class="ouverture-texte"><h1>${typo(a.nom)}</h1><div><p>${typo(a.sousTitre)}</p>${chapitres.length ? `<a class="bouton" href="${adresse(0)}">Commencer le récit</a>` : ""}</div></div>
-      </section>
-      <section class="presentation${portrait ? " avec-portrait" : ""}">${portrait}
-        <div class="texte">${prose(a.presentation)}${a.dedicace ? `<div class="dedicace">${prose(a.dedicace)}</div>` : ""}</div>
-        <div class="distinctions"><h2>Trois distinctions</h2><dl>${a.distinctions.map(d => `<dt>${typo(d.annee)}</dt><dd><strong>${typo(d.titre)}</strong> ${typo(d.texte)}</dd>`).join("")}</dl><p>${typo(a.distinctionsNote)}</p></div>
-      </section>
-      <section class="chapitres"><h2>${typo(C.recit.titre)}</h2>${sommaire()}</section>
+    // Le nom commence par une lettre peinte, comme dans un manuscrit.
+    const nom = String(a.nom ?? "").trim();
+    const titre = nom ? `<span class="lettrine">${echapper(nom[0])}</span>${typo(nom.slice(1))}` : "";
+    main.innerHTML = `${rouleau(`
+          <div class="ouverture">
+            ${image ? `<figure class="miniature"><img src="${echapper(image)}" alt="${echapper(a.legende)}"></figure>` : ""}
+            <div class="ouverture-texte"><h1>${titre}</h1><p>${typo(a.sousTitre)}</p>${chapitres.length ? `<a class="bouton" href="${adresse(0)}">Commencer le récit</a>` : ""}</div>
+          </div>
+          <section class="presentation${portrait ? " avec-portrait" : ""}">${portrait}
+            <div class="texte">${prose(a.presentation)}${a.dedicace ? `<div class="dedicace">${prose(a.dedicace)}</div>` : ""}</div>
+            <div class="distinctions"><h2>Trois distinctions</h2><dl>${a.distinctions.map(d => `<dt>${typo(d.annee)}</dt><dd><strong>${typo(d.titre)}</strong> ${typo(d.texte)}</dd>`).join("")}</dl><p>${typo(a.distinctionsNote)}</p></div>
+          </section>
+          ${chapitres.length ? `<section class="chapitres"><h2>${typo(C.recit.titre)}</h2>${sommaire(true)}</section>` : ""}`)}
       ${image && a.legende ? `<p class="credit">En ouverture : ${typo(a.legende)}</p>` : ""}`;
     const n = a.distinctions.length, mots = ["", "Une distinction", "Deux distinctions", "Trois distinctions", "Quatre distinctions", "Cinq distinctions"];
     main.querySelector(".distinctions h2").textContent = mots[n] || "Distinctions";
@@ -45,10 +107,10 @@
   function recit() {
     const r = C.recit, lien = lienSur(r.articleLien);
     main.innerHTML = `
-      <header class="titre-page"><h1>${typo(r.titre)}</h1>${prose(r.intro)}</header>
-      <section class="chapitres">${sommaire()}</section>
+      ${rouleau(`<header class="titre-page"><h1>${typo(r.titre)}</h1>${prose(r.intro)}</header>
+      <section class="chapitres">${sommaire(true)}</section>`)}
       <section class="papes"></section>
-      <section class="synthese"><h2>${typo(r.articleTitre)}</h2>${prose(r.articleTexte)}${lien ? `<a class="bouton" href="${echapper(lien)}">Ouvrir l’article</a>` : ""}</section>`;
+      <section class="synthese"><h2>${typo(r.articleTitre)}</h2>${prose(r.articleTexte)}${lien ? `<a class="bouton" href="${echapper(lien)}"${AILLEURS}>Ouvrir l’article</a>` : ""}</section>`;
     window.Papes.monter(main.querySelector(".papes"), 1378);
   }
 
@@ -62,11 +124,11 @@
     const article = lienSur(C.recit.articleLien);
     const suite = suivant
       ? `<a class="suite" href="${adresse(i + 1)}"><span>Chapitre suivant</span><strong>${typo(suivant.annee)}. ${typo(suivant.titre)}</strong></a>`
-      : `<a class="suite" href="${echapper(article || "bibliotheque.html")}"><span>Pour aller plus loin</span><strong>${article ? typo(C.recit.articleTitre) : "La bibliothèque"}</strong></a>`;
+      : `<a class="suite" href="${echapper(article || "bibliotheque.html")}"${article ? AILLEURS : ""}><span>Pour aller plus loin</span><strong>${article ? typo(C.recit.articleTitre) : "La bibliothèque"}</strong></a>`;
     main.innerHTML = `
-      <article class="chapitre">${figure(c.image, c.legende)}
-        <div class="lecture"><header><p class="an">${typo(c.annee)}</p><h1>${typo(c.titre)}</h1></header>${texte}</div>
-      </article>
+      ${rouleau(`<article class="chapitre">${figure(c.image, c.legende)}
+        <div class="lecture"><header><p class="an">${anneeRomaine(c.annee)}</p><h1>${typo(c.titre)}</h1></header>${texte}</div>
+      </article>`)}
       ${suite}
       <section class="papes"></section>
       <nav class="tous-chapitres" aria-label="Chapitres">${chapitres.map((x, k) => `<a href="${adresse(k)}"${k === i ? ' aria-current="page"' : ""}>${typo(x.annee)}</a>`).join("")}</nav>`;
@@ -76,10 +138,10 @@
   function parcours() {
     const p = C.parcours;
     const etape = e => { const s = separerRenvois(e.texte); return `<li><span class="an">${typo(e.annee)}</span><div><h2>${typo(e.titre)}</h2><p>${typo(s.texte)}</p>${renvois(s.renvois)}</div></li>`; };
-    const hommage = h => { const l = lienSur(h.lien); return `<li><cite>${typo(h.titre)}</cite>, ${typo(h.annee)}. ${typo(h.texte)}${l ? ` <a href="${echapper(l)}">Lire en ligne</a>` : ""}</li>`; };
+    const hommage = h => { const l = lienSur(h.lien); return `<li><cite>${typo(h.titre)}</cite>, ${typo(h.annee)}. ${typo(h.texte)}${l ? ` <a href="${echapper(l)}"${AILLEURS}>Lire en ligne</a>` : ""}</li>`; };
     main.innerHTML = `
-      <header class="titre-page"><h1>${typo(p.titre)}</h1>${prose(p.intro)}</header>
-      <div class="vie">${figure(p.image, p.legende)}<ol class="etapes">${p.etapes.map(etape).join("")}</ol></div>
+      ${rouleau(`<header class="titre-page"><h1>${typo(p.titre)}</h1>${prose(p.intro)}</header>
+      <div class="vie">${figure(p.image, p.legende)}<ol class="etapes">${p.etapes.map(etape).join("")}</ol></div>`)}
       <section class="fasti"><div><h2>${typo(p.fastiTitre)}</h2>${prose(p.fastiTexte)}</div>
         <ol>${p.fasti.map(f => `<li><strong>${typo(f.diocese)}</strong><span>${typo(f.auteurs)}, ${typo(f.annee)}</span></li>`).join("")}</ol></section>
       <section class="hommages"><h2>${typo(p.hommagesTitre)}</h2><ul>${p.hommages.map(hommage).join("")}</ul></section>`;
@@ -90,7 +152,7 @@
   function notice(p) {
     const lien = lienSur(p.lien);
     const avec = p.coauteurs.length ? `<p class="avec">Avec ${typo(p.coauteurs.join(", ").replace(/, ([^,]*)$/, " et $1"))}</p>` : "";
-    return `<li id="${echapper(p.id)}" class="notice ${echapper(p.type)}"><span class="an">${echapper(p.annee)}</span><div><h3>${typo(p.titre)}</h3>${avec}<p class="reference">${typo(p.reference)}</p>${p.resume ? `<p class="resume">${typo(p.resume)}</p>` : ""}${lien ? `<a href="${echapper(lien)}">Lire en ligne</a>` : ""}</div></li>`;
+    return `<li id="${echapper(p.id)}" class="notice ${echapper(p.type)}"><span class="an">${echapper(p.annee)}</span><div><h3>${typo(p.titre)}</h3>${avec}<p class="reference">${typo(p.reference)}</p>${p.resume ? `<p class="resume">${typo(p.resume)}</p>` : ""}${lien ? `<a href="${echapper(lien)}"${AILLEURS}>Lire en ligne</a>` : ""}</div></li>`;
   }
 
   function bibliotheque() {
@@ -135,12 +197,53 @@
     f.addEventListener("input", afficher);
     f.addEventListener("submit", e => e.preventDefault());
     f.addEventListener("reset", () => setTimeout(afficher));
-    window.addEventListener("hashchange", () => { f.reset(); setTimeout(viser, 20); });
+    surHash = () => { f.reset(); setTimeout(viser, 20); };
     afficher();
     viser();
     document.fonts?.ready.then(viser);
   }
 
-  cadre();
-  ({ index: accueil, recit, chapitre, parcours, bibliotheque })[page]();
+  const PAGES = { index: accueil, recit, chapitre, parcours, bibliotheque };
+  // Titres des pages, quand elles sont reconstruites sur place (le chapitre donne le sien).
+  const TITRES = { index: "Hélène Millet, historienne", recit: "Le Grand Schisme d’Occident, Hélène Millet", parcours: "Le parcours d’Hélène Millet", bibliotheque: "La bibliothèque d’Hélène Millet" };
+  const nomDePage = url => (url.pathname.match(/\/(?:(index|recit|chapitre|parcours|bibliotheque)\.html)?$/) || [])[1] ?? (/\/$/.test(url.pathname) ? "index" : null);
+  let adresseAffichee = location.pathname + location.search;
+
+  function montrer(nom) {
+    page = nom;
+    document.body.dataset.page = nom;
+    delete document.documentElement.dataset.fond;
+    if (TITRES[nom]) document.title = TITRES[nom];
+    surHash = null;
+    adresseAffichee = location.pathname + location.search;
+    cadre();
+    PAGES[nom]();
+  }
+
+  // En plein ecran, ouvrir une autre page ferait sortir du plein ecran :
+  // on reconstruit donc la page demandee sur place.
+  document.addEventListener("click", e => {
+    if (!PleinEcran.actif() || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const lien = e.target.closest("a[href]");
+    if (!lien || lien.target) return;
+    const url = new URL(lien.href, location.href), nom = nomDePage(url);
+    if (url.origin !== location.origin || !nom) return;
+    if (url.pathname + url.search === location.pathname + location.search && url.hash) return;
+    e.preventDefault();
+    history.scrollRestoration = "manual";
+    try { history.pushState(null, "", url.href); } catch { location.href = url.href; return; }
+    montrer(nom);
+    if (!url.hash) scrollTo(0, 0);
+  });
+  addEventListener("popstate", () => {
+    if (location.pathname + location.search === adresseAffichee) return; // simple changement apres #, deja traite
+    const nom = nomDePage(location);
+    if (nom) { montrer(nom); scrollTo(0, 0); } else location.reload();
+  });
+  addEventListener("hashchange", () => surHash?.());
+
+  PleinEcran.suivre();
+  faireTourner();
+  montrer(page);
+  suivreHauteurEntete();
 })();

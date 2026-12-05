@@ -42,5 +42,14 @@
     return `<figure class="${options.classe || "planche"}"><img src="${echapper(src)}" alt="${echapper(alt)}">${texte}</figure>`;
   }
 
-  window.Outils = { echapper, typo, lienSur, sansAccent, paragraphes, publication, separerRenvois, figure };
+  // 1394 devient MCCCXCIV ; ce qui n'est pas une annee seule reste tel quel.
+  const CHIFFRES = [[1000, "M"], [900, "CM"], [500, "D"], [400, "CD"], [100, "C"], [90, "XC"], [50, "L"], [40, "XL"], [10, "X"], [9, "IX"], [5, "V"], [4, "IV"], [1, "I"]];
+  function romain(annee) {
+    const texte = String(annee ?? "").trim();
+    if (!/^\d{1,4}$/.test(texte) || +texte === 0) return texte;
+    let reste = +texte;
+    return CHIFFRES.reduce((s, [valeur, lettres]) => { const n = Math.floor(reste / valeur); reste -= n * valeur; return s + lettres.repeat(n); }, "");
+  }
+
+  window.Outils = { echapper, typo, lienSur, sansAccent, paragraphes, publication, separerRenvois, figure, romain };
 })();
