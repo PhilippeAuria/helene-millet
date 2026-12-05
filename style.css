@@ -1,0 +1,183 @@
+@font-face { font-family: Libertine; src: url(polices/libertine.woff) format("woff"); font-display: swap; }
+@font-face { font-family: Libertine; font-style: italic; src: url(polices/libertine-italique.woff) format("woff"); font-display: swap; }
+@font-face { font-family: "Libertine Titre"; src: url(polices/libertine-titre.woff) format("woff"); font-display: swap; }
+
+/* Couleurs prises dans la Vierge au manteau du Puy. */
+:root {
+  --encre: #1c2522; --doux: #46504c; --grenat: #74151d; --vert: #1f4d43; --or: #8a6420; --filet: #0003; --voile: #ffffffa8; --fond: #dbe9e2;
+  --marge: clamp(1.25rem, 5vw, 5.5rem);
+  --titre: "Libertine Titre", "Palatino Linotype", Palatino, serif;
+}
+/* Fond des chapitres, au choix dans « Modifier le site ». */
+[data-fond=rose] { --fond: #f4dcd8; }
+[data-fond=vert] { --fond: #dcebd5; }
+[data-fond=bleu] { --fond: #d6e4f2; }
+[data-fond=jaune] { --fond: #f6e3b4; }
+[data-fond=lilas] { --fond: #e5dcf0; }
+[data-fond=turquoise] { --fond: #d0e8e6; }
+[data-fond=peche] { --fond: #f7dac6; }
+[data-fond=blanc] { --fond: #fff; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--encre); background: var(--fond); font: 1.3rem/1.55 Libertine, "Palatino Linotype", Palatino, Georgia, serif; font-variant-numeric: oldstyle-nums; text-rendering: optimizeLegibility; }
+h1, h2, h3 { font-family: var(--titre); font-weight: 400; line-height: 1.08; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(2rem, 3.4vw, 3rem); }
+p { margin: 0 0 1em; text-wrap: pretty; }
+ol, ul, dl, dd, figure { margin: 0; padding: 0; list-style: none; }
+img { display: block; max-width: 100%; }
+sup { font-size: .65em; line-height: 0; }
+a { color: var(--grenat); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+.evitement { position: absolute; left: -99rem; }
+.evitement:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem 1rem; z-index: 5; }
+.an { font-family: var(--titre); color: var(--grenat); }
+figcaption, .credit { font-size: 1rem; line-height: 1.4; color: var(--doux); }
+
+.entete { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .2rem 2rem; padding: 1.1rem var(--marge); }
+.entete a { color: var(--encre); text-decoration: none; padding: .3rem 0; display: inline-block; }
+.entete .nom { font-family: var(--titre); font-size: 1.6rem; }
+.entete nav { display: flex; flex-wrap: wrap; gap: 0 1.8rem; }
+.entete nav a:hover, .entete nav a[aria-current] { color: var(--grenat); text-decoration: underline; }
+.pied { padding: 2rem var(--marge); background: var(--vert); color: #fff; }
+.pied p { margin: 0; }
+
+.bouton { display: inline-block; padding: .65rem 1.4rem .7rem; background: var(--grenat); color: #fff; text-decoration: none; }
+.bouton:hover { background: var(--vert); }
+
+/* Accueil */
+.ouverture > img { width: 100%; height: min(66vh, 60vw); object-fit: cover; object-position: 50% 4%; }
+.ouverture-texte { background: var(--grenat); color: #fff; padding: 1.6rem var(--marge) 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 1rem 4rem; }
+.ouverture h1 { font-size: clamp(3.4rem, 9vw, 8rem); line-height: .95; }
+.ouverture p { font-size: 1.5rem; line-height: 1.3; margin-bottom: .9rem; }
+.ouverture .bouton { background: #fff; color: var(--grenat); }
+.ouverture .bouton:hover { background: var(--vert); color: #fff; }
+.presentation { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 3rem 6vw; padding: 5.5rem var(--marge); }
+.presentation .texte { font-size: 1.6rem; line-height: 1.45; max-width: 34em; }
+.presentation.avec-portrait { grid-template-columns: minmax(0, .8fr) minmax(0, 1.3fr); }
+.presentation.avec-portrait .portrait { grid-row: span 2; }
+.portrait img { width: 100%; }
+.portrait figcaption { margin-top: .6rem; }
+.dedicace { font-style: italic; color: var(--vert); margin-top: 2rem; }
+.distinctions h2 { font-size: 1.9rem; margin-bottom: 1rem; }
+.distinctions dl { display: grid; grid-template-columns: auto 1fr; gap: .8rem 1.2rem; }
+.distinctions dt { font-family: var(--titre); color: var(--grenat); font-size: 1.5rem; line-height: 1.25; }
+.distinctions strong { display: block; font-weight: 400; }
+.distinctions dd, .distinctions > p { line-height: 1.35; }
+.distinctions > p { color: var(--doux); font-size: 1.1rem; margin-top: 1.2rem; }
+.chapitres { padding: 0 var(--marge) 5rem; }
+.chapitres h2 { margin-bottom: 1.5rem; }
+.sommaire a { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) minmax(0, 1fr); gap: 0 2.5rem; align-items: baseline; padding: 1rem 0; border-top: 1px solid var(--filet); color: inherit; text-decoration: none; }
+.sommaire .an { font-size: 2.3rem; line-height: 1; }
+.sommaire .titre { font-family: var(--titre); font-size: 2rem; line-height: 1.12; }
+.sommaire .accroche { color: var(--doux); line-height: 1.4; }
+.sommaire a:hover .titre { color: var(--grenat); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+.credit { padding: 0 var(--marge) 2rem; margin: 0; }
+
+/* Titres de page */
+.titre-page { padding: 3.5rem var(--marge) 3.5rem; }
+.titre-page h1 { font-size: clamp(3rem, 7vw, 6rem); margin-bottom: 1.4rem; }
+.titre-page p { font-size: 1.5rem; line-height: 1.45; max-width: 36em; margin: 0; }
+
+/* Chapitre */
+.chapitre { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5vw; padding: 1.5rem var(--marge) 5rem; }
+.chapitre .planche { position: sticky; top: 1.5rem; align-self: start; }
+.planche img { max-height: calc(100vh - 8rem); width: auto; margin-left: auto; }
+.planche figcaption { margin-top: .7rem; }
+.chapitre .planche figcaption { text-align: right; }
+.lecture { display: grid; grid-template-columns: minmax(0, 33em) minmax(9rem, 13rem); column-gap: 2.2rem; align-content: start; }
+.lecture > * { grid-column: 1; }
+.lecture header { grid-column: 1 / -1; margin-bottom: 2.2rem; }
+.lecture header .an { font-size: 2.4rem; line-height: 1; margin-bottom: .4rem; }
+.lecture h1 { font-size: clamp(2.7rem, 5vw, 4.6rem); }
+.lecture > p { margin-bottom: 1.05em; }
+.lecture header + p::first-letter { font-family: var(--titre); color: var(--grenat); font-size: 4.9em; line-height: .74; float: left; padding: .07em .07em 0 0; }
+.renvois { font-size: 1rem; line-height: 1.35; }
+.lecture .renvois { grid-column: 2; align-self: end; margin-bottom: 1.6em; }
+.lecture > p:has(+ .renvois) { grid-column: 1; }
+.renvois a { display: block; color: var(--vert); text-decoration: none; margin-top: .4rem; }
+.renvois a:hover { text-decoration: underline; }
+.suite { display: block; background: var(--grenat); color: #fff; text-decoration: none; padding: 2.4rem var(--marge) 2.8rem; }
+.suite:hover { background: var(--vert); }
+.suite span { display: block; }
+.suite strong { font: 400 clamp(2rem, 4.5vw, 3.8rem)/1.08 var(--titre); }
+.tous-chapitres { display: flex; flex-wrap: wrap; gap: .4rem 2rem; padding: 0 var(--marge) 3rem; font-size: 1.5rem; }
+.tous-chapitres a { text-decoration: none; padding: .2rem 0; }
+.tous-chapitres a[aria-current] { color: var(--encre); text-decoration: underline; }
+
+/* Frise des papes */
+.papes { padding: 4rem var(--marge); }
+.frise-aide { color: var(--doux); margin: .5rem 0 1.5rem; }
+.frise { --nom: 6rem; position: relative; }
+.lignee { display: grid; grid-template-columns: var(--nom) 1fr; align-items: end; }
+.lignee h3 { font-size: 1.35rem; line-height: 1.9rem; }
+.piste { position: relative; height: 4rem; }
+.regne { position: absolute; bottom: 0; height: 3.6rem; padding: 0; border: 0; border-right: 2px solid var(--fond); background: none; font: inherit; font-size: 1.1rem; text-align: left; color: var(--doux); cursor: pointer; }
+.regne::after { content: ""; position: absolute; inset: auto 0 0; height: 1.7rem; background: var(--ton); opacity: .35; }
+.regne span { position: absolute; left: 0; bottom: 1.8rem; white-space: nowrap; line-height: 1.3; }
+.regne.court span { left: auto; right: .35rem; }
+.regne.actif { color: var(--encre); }
+.regne.actif::after, .regne:hover::after { opacity: 1; }
+.romaine { --ton: var(--grenat); } .avignonnaise { --ton: var(--vert); } .pisane { --ton: var(--or); } .commune { --ton: var(--encre); }
+.repere { position: absolute; top: 0; bottom: -.6rem; width: 1px; background: var(--encre); left: calc(var(--nom) + (100% - var(--nom)) * var(--x)); pointer-events: none; }
+.papes input { display: block; width: calc(100% - 6rem + 16px); margin: .8rem -8px 1.4rem calc(6rem - 8px); accent-color: var(--encre); height: 1.6rem; cursor: pointer; }
+.frise-annee { font-size: 1.5rem; margin-bottom: .3rem; }
+.frise-detail { min-height: 1.6em; margin: 0; }
+.frise-detail strong { font-weight: 400; color: var(--grenat); }
+.synthese { background: var(--voile); padding: 4rem var(--marge); }
+.synthese h2 { margin-bottom: 1rem; } .synthese p { max-width: 36em; }
+
+/* Bibliotheque */
+.recherche { display: grid; grid-template-columns: 2fr 1.3fr 1.3fr 1fr; gap: 1rem 1.5rem; align-items: end; margin: 0 var(--marge); padding: 1.6rem; background: var(--voile); }
+.recherche label { font-size: 1.1rem; }
+.recherche input[type=search], .recherche select { display: block; width: 100%; height: 3rem; margin-top: .2rem; padding: 0 .7rem; font: inherit; font-size: 1.2rem; color: inherit; background: #fff; border: 1px solid #7f8985; border-radius: 0; }
+.recherche .case { grid-column: 1 / 3; display: flex; align-items: center; gap: .6rem; font-size: 1.2rem; }
+.case input { width: 1.2rem; height: 1.2rem; accent-color: var(--grenat); }
+.recherche button { grid-column: 4; font: inherit; font-size: 1.2rem; padding: .4rem 0; border: 0; background: none; color: var(--grenat); text-decoration: underline; text-underline-offset: .18em; cursor: pointer; text-align: right; }
+.bilan { padding: 1.2rem var(--marge) 0; margin: 0; min-height: 3.2rem; }
+.resultats { padding: 0 var(--marge) 4rem; }
+.resultats section { padding-top: 2rem; }
+.resultats h2 { margin-bottom: 1.4rem; } .resultats h2 span { color: var(--grenat); }
+.notice { display: grid; grid-template-columns: 6.5rem minmax(0, 46em); gap: 0 1.5rem; padding: .9rem 0; }
+.notice .an { font-size: 1.5rem; line-height: 1.3; }
+.notice h3 { font: 400 1.35rem/1.35 Libertine, Palatino, serif; }
+.notice p { margin: .15rem 0 0; line-height: 1.4; }
+.notice .reference, .notice .avec { color: var(--doux); font-size: 1.12rem; }
+.notice.ouvrage { padding: 1.3rem 0; }
+.notice.ouvrage h3 { font: 400 2rem/1.15 var(--titre); } .notice.ouvrage .an { font-size: 2rem; line-height: 1.15; }
+.notice .resume { margin-top: .5rem; }
+.notice.visee { background: var(--voile); box-shadow: 0 0 0 1rem var(--voile); }
+
+/* Parcours */
+.vie { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 5vw; padding: 0 var(--marge) 5rem; }
+.vie .planche { position: sticky; top: 1.5rem; align-self: start; }
+.etapes li { display: grid; grid-template-columns: 6rem minmax(0, 32em); gap: 0 1.2rem; margin-bottom: 2.4rem; }
+.etapes .an { font-size: 2rem; line-height: 1.1; } .etapes h2 { font-size: 2rem; margin-bottom: .4rem; } .etapes p { margin: 0; }
+.fasti { background: var(--vert); color: #fff; padding: 4.5rem var(--marge); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem 5vw; }
+.fasti h2 { margin-bottom: 1.2rem; }
+.fasti ol { columns: 2; column-gap: 3rem; }
+.fasti li { break-inside: avoid; padding-bottom: 1rem; line-height: 1.3; }
+.fasti strong { display: block; font: 400 1.6rem/1.2 var(--titre); } .fasti span { font-size: 1.1rem; }
+.hommages { padding: 4.5rem var(--marge); } .hommages h2 { margin-bottom: 1.4rem; } .hommages li { max-width: 44em; margin-bottom: 1rem; }
+
+@media (max-width: 1250px) {
+  .lecture { display: block; max-width: 34em; }
+  .lecture .renvois { margin: -.6em 0 1.4em; }
+}
+@media (max-width: 800px) {
+  body { font-size: 1.2rem; }
+  .chapitre, .vie, .fasti, .presentation, .presentation.avec-portrait { grid-template-columns: minmax(0, 1fr); }
+  .chapitre .planche, .vie .planche { position: static; }
+  .planche img { margin: 0 auto; max-height: 75vh; } .chapitre .planche figcaption { text-align: left; }
+  .presentation { padding-block: 3rem; } .presentation .texte, .titre-page p { font-size: 1.35rem; }
+  .ouverture > img { height: 74vw; }
+  .sommaire a { grid-template-columns: 4.6rem minmax(0, 1fr); gap: .2rem 1rem; }
+  .sommaire .an, .sommaire .titre { font-size: 1.7rem; } .sommaire .accroche { grid-column: 2; }
+  .titre-page { padding-block: 2rem; }
+  .recherche { grid-template-columns: 1fr; } .recherche .case, .recherche button { grid-column: 1; text-align: left; }
+  .notice, .etapes li { grid-template-columns: 1fr; }
+  .fasti ol { columns: 1; }
+  .frise { --nom: 0rem; } .lignee { grid-template-columns: 1fr; margin-top: .8rem; } .lignee h3 { color: var(--doux); font-size: 1.1rem; line-height: 1.2; }
+  .regne { font-size: .95rem; } .piste:has(.court) { height: 5.2rem; } .regne.court span { bottom: 3rem; } .regne.commune span { left: auto; right: 0; } .papes input { width: calc(100% + 16px); margin-left: -8px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { .entete nav, .suite, .papes, .tous-chapitres, .recherche, .pied { display: none; } .chapitre .planche { position: static; } }
