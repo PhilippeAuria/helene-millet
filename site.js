@@ -68,6 +68,8 @@
   // Le parchemin ne se deroule qu'a la premiere visite de chaque page.
   function deroulerUneFois() {
     const cle = `deroule ${ici.pathname}${ici.search}`;
+    // Arrivee sur un titre precis (#...) : la page doit etre deja ouverte pour s'y placer.
+    if (ici.hash) return false;
     try {
       if (sessionStorage.getItem(cle)) return false;
       sessionStorage.setItem(cle, "1");
@@ -157,7 +159,10 @@
   function notice(p) {
     const lien = lienSur(p.lien);
     const avec = p.coauteurs.length ? `<p class="avec">Avec ${typo(p.coauteurs.join(", ").replace(/, ([^,]*)$/, " et $1"))}</p>` : "";
-    return `<li id="${echapper(p.id)}" class="notice ${echapper(p.type)}"><span class="an">${echapper(p.annee)}</span><div><h3>${typo(p.titre)}</h3>${avec}<p class="reference">${typo(p.reference)}</p>${p.resume ? `<p class="resume">${typo(p.resume)}</p>` : ""}${lien ? `<a href="${echapper(lien)}"${AILLEURS}>Lire en ligne</a>` : ""}</div></li>`;
+    // La miniature propre a l'ouvrage, sinon celle de son premier theme. Purement decorative.
+    const image = lienSur(p.miniature) || lienSur((C.bibliotheque.miniaturesThemes || {})[p.themes[0]]);
+    const vignette = image ? `<img class="vignette" src="${echapper(image)}" alt="" loading="lazy" width="180" height="240">` : `<span class="vignette"></span>`;
+    return `<li id="${echapper(p.id)}" class="notice ${echapper(p.type)}"><span class="an">${echapper(p.annee)}</span>${vignette}<div><h3>${typo(p.titre)}</h3>${avec}<p class="reference">${typo(p.reference)}</p>${p.resume ? `<p class="resume">${typo(p.resume)}</p>` : ""}${lien ? `<a href="${echapper(lien)}"${AILLEURS}>Lire en ligne</a>` : ""}</div></li>`;
   }
 
   function bibliotheque() {
@@ -165,7 +170,7 @@
     const options = (l, tous) => `<option value="">${tous}</option>${l.map(x => `<option value="${echapper(x)}">${typo(x)}</option>`).join("")}`;
     const auteurs = [...new Set(pubs.flatMap(p => p.coauteurs))].sort((x, y) => x.split(" ").pop().localeCompare(y.split(" ").pop(), "fr"));
     const annees = [...new Set(pubs.map(p => p.annee))].sort((x, y) => y - x);
-    main.innerHTML = `
+    main.innerHTML = rouleau(`
       <header class="titre-page"><h1>${typo(b.titre)}</h1>${prose(b.intro)}</header>
       <form class="recherche" role="search">
         <label class="mot">Chercher un mot<input type="search" name="mot" autocomplete="off"></label>
@@ -175,7 +180,7 @@
         <label class="case"><input type="checkbox" name="ligne"> Textes à lire en ligne</label>
         <button type="reset">Tout afficher</button>
       </form>
-      <p class="bilan" aria-live="polite"></p><div class="resultats"></div>`;
+      <p class="bilan" aria-live="polite"></p><div class="resultats"></div>`);
     const f = main.querySelector("form"), res = main.querySelector(".resultats");
     const index = new Map(pubs.map(p => [p, sansAccent([p.titre, p.reference, p.resume, p.annee, ...p.coauteurs, ...p.themes].join(" "))]));
 

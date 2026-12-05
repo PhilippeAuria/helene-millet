@@ -303,7 +303,18 @@ window.CONTENU = {
  },
  "bibliotheque": {
   "titre": "La bibliothèque",
-  "intro": "Tous ses travaux, des premiers articles à la synthèse de 2024. Beaucoup se lisent en ligne."
+  "intro": "Tous ses travaux, des premiers articles à la synthèse de 2024. Beaucoup se lisent en ligne.",
+  "miniaturesThemes": {
+   "Le Grand Schisme": "images/mini-gregoire-xii.jpg",
+   "Assemblées et conciles": "images/mini-couronnement-constance.jpg",
+   "Chanoines et clergé": "images/mini-docteurs-paris.jpg",
+   "Prophéties sur les papes": "images/mini-bete.jpg",
+   "La Vierge au manteau du Puy": "images/mini-vierge-au-manteau.jpg",
+   "Église et État": "images/mini-charles-vi.jpg",
+   "Portraits et biographies": "images/mini-sigismond.jpg",
+   "Informatique et méthode": "images/mini-scribe.jpg",
+   "Hommages et préfaces": "images/mini-ecrivain.jpg"
+  }
  },
  "themes": [
   "Le Grand Schisme",
@@ -328,7 +339,8 @@ window.CONTENU = {
     "Chanoines et clergé"
    ],
    "resume": "Plus de huit cents chanoines suivis un par un, de leur recrutement à leur mode de vie. Le livre est tiré de sa thèse, et l’ordinateur y travaille déjà pour l’historienne. Prix de La Fons Mélicocq 1983.",
-   "lien": "https://www.persee.fr/doc/efr_0000-0000_1982_mon_56_1"
+   "lien": "https://www.persee.fr/doc/efr_0000-0000_1982_mon_56_1",
+   "miniature": "images/mini-laon.jpg"
   },
   {
    "id": "O2",
@@ -341,7 +353,8 @@ window.CONTENU = {
     "Informatique et méthode"
    ],
    "resume": "Comment étudier des milliers de vies avec un ordinateur ? Une vingtaine de chercheurs comparent leurs méthodes, des tablettes cunéiformes aux généraux de l’Empire.",
-   "lien": ""
+   "lien": "",
+   "miniature": "images/mini-scribe.jpg"
   },
   {
    "id": "O3",
@@ -357,7 +370,8 @@ window.CONTENU = {
     "Assemblées et conciles"
    ],
    "resume": "En 1398, le clergé de France vote par écrit pour ou contre l’obéissance au pape. Les bulletins ont survécu, les voici. Première distinction du Concours des Antiquités de la France 1993.",
-   "lien": "https://www.persee.fr/doc/dirht_0073-8212_1988_cat_40_1"
+   "lien": "https://www.persee.fr/doc/dirht_0073-8212_1988_cat_40_1",
+   "miniature": "images/mini-docteurs-paris.jpg"
   },
   {
    "id": "O4",
@@ -373,7 +387,8 @@ window.CONTENU = {
     "Église et État"
    ],
    "resume": "Les chanoines au service de l’État en Europe, du XIIIe au XVIe siècle.",
-   "lien": ""
+   "lien": "",
+   "miniature": "images/mini-charles-vi.jpg"
   },
   {
    "id": "O5",
@@ -388,7 +403,8 @@ window.CONTENU = {
     "Chanoines et clergé"
    ],
    "resume": "Le premier volume de la grande collection qu’elle a fondée.",
-   "lien": ""
+   "lien": "",
+   "miniature": "images/mini-amiens.jpg"
   },
   {
    "id": "O6",
@@ -403,7 +419,8 @@ window.CONTENU = {
     "Portraits et biographies"
    ],
    "resume": "Un poète témoin de son siècle, de ses princes et de son Église divisée.",
-   "lien": ""
+   "lien": "",
+   "miniature": "images/mini-poete.jpg"
   },
   {
    "id": "O7",
@@ -416,7 +433,8 @@ window.CONTENU = {
     "Prophéties sur les papes"
    ],
    "resume": "",
-   "lien": ""
+   "lien": "",
+   "miniature": "images/mini-pape-ange.jpg"
   },
   {
    "id": "O7bis",
@@ -429,7 +447,8 @@ window.CONTENU = {
     "Prophéties sur les papes"
    ],
    "resume": "Version française du livre précédent, augmentée de trente illustrations. Des papes, des ours, des bêtes inquiétantes : l’histoire d’un livre de prophéties appelé à un grand succès.",
-   "lien": ""
+   "lien": "",
+   "miniature": "images/mini-pape-ours.jpg"
   },
   {
    "id": "O8",
@@ -442,7 +461,8 @@ window.CONTENU = {
     "Église et État"
    ],
    "resume": "",
-   "lien": "https://www.persee.fr/issue/efr_0223-5099_2003_act_310_1"
+   "lien": "https://www.persee.fr/issue/efr_0223-5099_2003_act_310_1",
+   "miniature": "images/mini-livre-au-pape.jpg"
   },
   {
    "id": "O9",
@@ -455,7 +475,8 @@ window.CONTENU = {
     "Prophéties sur les papes"
    ],
    "resume": "",
-   "lien": ""
+   "lien": "",
+   "miniature": "images/mini-prophetie-lunel.jpg"
   },
   {
    "id": "O10",
@@ -472,7 +493,8 @@ window.CONTENU = {
     "Prophéties sur les papes"
    ],
    "resume": "",
-   "lien": ""
+   "lien": "",
+   "miniature": "images/mini-prophetie-vaticinia.jpg"
   },
   {
    "id": "O11",
@@ -485,7 +507,8 @@ window.CONTENU = {
     "Le Grand Schisme"
    ],
    "resume": "Ses articles sur le schisme parus entre 1985 et 2001, réunis en un volume. Prix Bordin 2011.",
-   "lien": ""
+   "lien": "",
+   "miniature": "images/mini-avignon.jpg"
   },
   {
    "id": "O12",
@@ -498,7 +521,8 @@ window.CONTENU = {
     "Assemblées et conciles"
    ],
    "resume": "Pendant que l’on prépare Pise, Benoît XIII réunit son propre concile.",
-   "lien": ""
+   "lien": "",
+   "miniature": "images/mini-perpignan.jpg"
   },
   {
    "id": "O13",
@@ -511,7 +535,8 @@ window.CONTENU = {
     "Assemblées et conciles"
    ],
    "resume": "Le concile mal aimé des manuels, vu à travers ceux qui l’ont fait.",
-   "lien": ""
+   "lien": "",
+   "miniature": "images/mini-concile-pise.jpg"
   },
   {
    "id": "O14",
@@ -526,7 +551,8 @@ window.CONTENU = {
     "La Vierge au manteau du Puy"
    ],
    "resume": "L’enquête sur le tableau qui ouvre ce site.",
-   "lien": ""
+   "lien": "",
+   "miniature": "images/mini-vierge-au-manteau.jpg"
   },
   {
    "id": "O15",
@@ -542,7 +568,8 @@ window.CONTENU = {
     "Portraits et biographies"
    ],
    "resume": "La vie d’un savant devenu cardinal, au cœur de la crise.",
-   "lien": ""
+   "lien": "",
+   "miniature": "images/mini-cardinal.jpg"
   },
   {
    "id": "O16",
@@ -559,7 +586,8 @@ window.CONTENU = {
     "Assemblées et conciles"
    ],
    "resume": "",
-   "lien": ""
+   "lien": "",
+   "miniature": "images/mini-benoit-xiii.jpg"
   },
   {
    "id": "C1",
@@ -2096,7 +2124,7 @@ window.CONTENU = {
     "titre": "Une bête à visage humain",
     "origine": "*Vaticinia de summis pontificibus*, Boston Public Library, publié sur Wikimedia Commons",
     "licence": "domaine public",
-    "lien": ""
+    "lien": "https://commons.wikimedia.org/wiki/File:Vaticinia_de_Summis_Pontificibus_-_DPLA_-_9bb9dfd4603691e068637882bc5ccf05_(page_27).jpg"
    },
    {
     "titre": "Une assemblée de docteurs à l’université de Paris",
@@ -2139,6 +2167,72 @@ window.CONTENU = {
     "origine": "Photographie de Renhour48, 2024",
     "licence": "CC0, libre de droits",
     "lien": "https://commons.wikimedia.org/wiki/File:Cath%C3%A9rale_de_Laon_-_Int%C3%A9rieur_A.jpg"
+   },
+   {
+    "titre": "Le pape et l’ange, le pape et l’ours, et deux autres pages de prophéties (miniatures de la bibliothèque)",
+    "origine": "*Vaticinia de summis pontificibus*, Boston Public Library, publié sur Wikimedia Commons",
+    "licence": "domaine public",
+    "lien": "https://commons.wikimedia.org/wiki/File:Vaticinia_de_Summis_Pontificibus_-_DPLA_-_9bb9dfd4603691e068637882bc5ccf05_(page_33).jpg"
+   },
+   {
+    "titre": "Le palais des papes d’Avignon",
+    "origine": "Photographie d’Édouard Baldus, vers 1859, Metropolitan Museum of Art, New York",
+    "licence": "domaine public (CC0)",
+    "lien": "https://commons.wikimedia.org/wiki/File:Avignon%2C_Palais_des_Papes_MET_DP137988.jpg"
+   },
+   {
+    "titre": "Jean Miélot à sa table de travail",
+    "origine": "Jean Le Tavernier, vers 1450-1460",
+    "licence": "domaine public",
+    "lien": "https://commons.wikimedia.org/wiki/File:Tavernier_Jean_Mielot.jpg"
+   },
+   {
+    "titre": "Un écrivain à sa table",
+    "origine": "Miniaturiste anonyme, seconde moitié du XVe siècle, Bibliothèque royale de Belgique, ms. 9278",
+    "licence": "domaine public",
+    "lien": "https://commons.wikimedia.org/wiki/File:Jean_Mi%C3%A9lot%2C_Brussels.jpg"
+   },
+   {
+    "titre": "Christine de Pizan offre son livre à la reine Isabeau",
+    "origine": "Maître de la Cité des dames, vers 1410-1414, British Library, Harley 4431",
+    "licence": "domaine public",
+    "lien": "https://commons.wikimedia.org/wiki/File:Christine_de_Pisan_and_Queen_Isabeau.jpg"
+   },
+   {
+    "titre": "Un livre présenté au pape",
+    "origine": "Chronique d’Ulrich Richental, vers 1464, Rosgartenmuseum, Constance",
+    "licence": "domaine public",
+    "lien": "https://commons.wikimedia.org/wiki/File:Konstanzer_Richental_Chronik_Papstkr%C3%B6nung%2C_dem_Papst_wird_ein_Buch_vorgehalten_101r.jpg"
+   },
+   {
+    "titre": "Benoît XIII",
+    "origine": "Gravure ancienne, tirée d’une *Histoire du concile de Pise*",
+    "licence": "domaine public",
+    "lien": "https://commons.wikimedia.org/wiki/File:Benedict_XIII_Papa_Luna.jpg"
+   },
+   {
+    "titre": "Le palais des rois de Majorque, Perpignan",
+    "origine": "Photographie de Jean-Pierre Dalbéra, 2013",
+    "licence": "Creative Commons BY 2.0",
+    "lien": "https://commons.wikimedia.org/wiki/File:Le_Palais_des_Rois_de_Majorque_(Perpignan)_(8839265793).jpg"
+   },
+   {
+    "titre": "Le concile de Pise",
+    "origine": "Michael Wolgemut et Wilhelm Pleydenwurff, *Chronique de Nuremberg*, 1493",
+    "licence": "domaine public",
+    "lien": "https://commons.wikimedia.org/wiki/File:Nuremberg_Chronicles_f_236r_2_Concilium_pisanum.jpg"
+   },
+   {
+    "titre": "Le cardinal Pierre d’Ailly",
+    "origine": "Gravure de 1644, Rijksmuseum, Amsterdam",
+    "licence": "domaine public (CC0)",
+    "lien": "https://commons.wikimedia.org/wiki/File:Portret_van_de_Franse_kardinaal_Pierre_d'Ailly_Annes_Card._D'Alli_(titel_op_object)_Portretten_van_kardinalen_(serietitel)%2C_RP-P-1910-4515.jpg"
+   },
+   {
+    "titre": "Le chœur de la cathédrale d’Amiens",
+    "origine": "Photochrome, vers 1890-1900, Library of Congress",
+    "licence": "domaine public",
+    "lien": "https://commons.wikimedia.org/wiki/File:The_Cathedral_choir%2C_Amiens%2C_France-LCCN2001697552.jpg"
    }
   ],
   "polices": "Les caractères sont ceux de Linux Libertine, sous licence libre SIL Open Font License.",
