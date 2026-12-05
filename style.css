@@ -45,6 +45,14 @@ html { scroll-padding-top: calc(var(--haut-entete, 0px) + 1rem); }
 .plein-ecran:hover { color: var(--grenat); border-color: var(--grenat); }
 .pied { padding: 2rem var(--marge); background: var(--vert); color: #fff; }
 .pied p { margin: 0; }
+.pied .signature { margin-top: .5rem; font-size: 1rem; opacity: .85; }
+.pied a { color: inherit; }
+/* Mentions legales */
+.mentions { max-width: 40em; }
+.mentions section { margin-bottom: 2rem; }
+.mentions h2 { font-size: 1.7rem; color: var(--rubrique); margin-bottom: .6rem; }
+.credits li { margin-bottom: .8rem; line-height: 1.4; }
+.mise-a-jour { color: var(--doux); font-size: 1.05rem; }
 
 .bouton { display: inline-block; padding: .65rem 1.4rem .7rem; background: var(--grenat); color: #fff; text-decoration: none; }
 .bouton:hover { background: var(--vert); }

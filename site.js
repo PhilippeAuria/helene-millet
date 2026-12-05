@@ -19,7 +19,9 @@
     const bouton = PleinEcran.possible() ? `<button type="button" class="plein-ecran">${PleinEcran.libelle()}</button>` : "";
     document.querySelector(".entete").innerHTML = `<a class="nom" href="index.html">${typo(C.accueil.nom)}</a><nav aria-label="Pages du site">${menu.map(([p, t]) => `<a href="${p}.html"${p === courant ? ' aria-current="page"' : ""}>${t}</a>`).join("")}${bouton}</nav>`;
     document.querySelector(".plein-ecran")?.addEventListener("click", PleinEcran.basculer);
-    document.querySelector(".pied").innerHTML = `<p>${typo(C.accueil.nom)}. ${typo(C.accueil.sousTitre)}.</p>`;
+    const m = C.mentions || {};
+    const signature = [m.piedDroits, m.piedAuteur].filter(Boolean).map(typo).join(". ");
+    document.querySelector(".pied").innerHTML = `<p>${typo(C.accueil.nom)}. ${typo(C.accueil.sousTitre)}.</p>${signature ? `<p class="signature">${signature}. <a href="mentions.html">${typo(m.titre || "Mentions légales")}</a></p>` : ""}`;
   }
 
   // Le bandeau reste en haut de l'ecran ; on retient sa hauteur pour placer le rouleau dessous.
@@ -203,10 +205,27 @@
     document.fonts?.ready.then(viser);
   }
 
-  const PAGES = { index: accueil, recit, chapitre, parcours, bibliotheque };
+  // Mentions legales : editeur, hebergeur, droits, credits des images, donnees personnelles.
+  function mentions() {
+    const m = C.mentions || {};
+    const bloc = (titre, contenu) => (contenu ? `<section><h2>${titre}</h2>${contenu}</section>` : "");
+    const credit = c => { const l = lienSur(c.lien); return `<li><cite>${typo(c.titre)}</cite>. ${typo(c.origine)}${c.licence ? `. Licence : ${typo(c.licence)}` : ""}.${l ? ` <a href="${echapper(l)}"${AILLEURS}>Voir la source</a>` : ""}</li>`; };
+    main.innerHTML = rouleau(`<header class="titre-page"><h1>${typo(m.titre || "Mentions légales")}</h1></header>
+      <div class="mentions">
+        ${bloc("Éditeur du site", m.editeur ? `<p>${typo(m.editeur)}</p>` : "")}
+        ${bloc("Hébergement", m.hebergeur ? `<p>${typo(m.hebergeur)}</p>` : "")}
+        ${bloc("Droits d’auteur", prose(m.droits))}
+        ${bloc("Crédits des images", (m.credits || []).length ? `<ul class="credits">${m.credits.map(credit).join("")}</ul>` : "")}
+        ${bloc("Caractères", prose(m.polices))}
+        ${bloc("Données personnelles", prose(m.donnees))}
+        ${m.miseAJour ? `<p class="mise-a-jour">Dernière mise à jour : ${typo(m.miseAJour)}.</p>` : ""}
+      </div>`);
+  }
+
+  const PAGES = { index: accueil, recit, chapitre, parcours, bibliotheque, mentions };
   // Titres des pages, quand elles sont reconstruites sur place (le chapitre donne le sien).
-  const TITRES = { index: "Hélène Millet, historienne", recit: "Le Grand Schisme d’Occident, Hélène Millet", parcours: "Le parcours d’Hélène Millet", bibliotheque: "La bibliothèque d’Hélène Millet" };
-  const nomDePage = url => (url.pathname.match(/\/(?:(index|recit|chapitre|parcours|bibliotheque)\.html)?$/) || [])[1] ?? (/\/$/.test(url.pathname) ? "index" : null);
+  const TITRES = { index: "Hélène Millet, historienne", recit: "Le Grand Schisme d’Occident, Hélène Millet", parcours: "Le parcours d’Hélène Millet", bibliotheque: "La bibliothèque d’Hélène Millet", mentions: "Mentions légales et crédits, Hélène Millet" };
+  const nomDePage = url => (url.pathname.match(/\/(?:(index|recit|chapitre|parcours|bibliotheque|mentions)\.html)?$/) || [])[1] ?? (/\/$/.test(url.pathname) ? "index" : null);
   let adresseAffichee = location.pathname + location.search;
 
   function montrer(nom) {

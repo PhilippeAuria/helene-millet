@@ -2076,5 +2076,72 @@ window.CONTENU = {
    "resume": "",
    "lien": ""
   }
- ]
+ ],
+ "mentions": {
+  "titre": "Mentions légales et crédits",
+  "piedDroits": "Textes © Hélène Millet, tous droits réservés",
+  "piedAuteur": "Site conçu par Philippe Auria",
+  "editeur": "Philippe Auria, à titre personnel et non professionnel. Il est aussi le responsable de la publication.",
+  "hebergeur": "GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.",
+  "droits": "Les textes de ce site présentent les travaux d’Hélène Millet. Ils sont protégés par le droit d’auteur, et tous les droits en sont réservés : en dehors des courtes citations, leur reproduction demande son accord.\n\nL’article de synthèse proposé en lecture est reproduit avec l’accord de son auteure.",
+  "donnees": "Ce site ne recueille aucune donnée personnelle. Il ne dépose aucun cookie et ne mesure pas l’audience. Le navigateur retient seulement, le temps de la visite, les pages déjà ouvertes, pour ne pas dérouler le parchemin deux fois.\n\nComme tout hébergeur, GitHub peut conserver pour la sécurité de son service des journaux techniques de connexion.",
+  "credits": [
+   {
+    "titre": "La Vierge au manteau",
+    "origine": "Peinture murale, cathédrale du Puy-en-Velay, vers 1400-1410. Photographie publiée sur Wikimedia Commons",
+    "licence": "domaine public",
+    "lien": "https://commons.wikimedia.org/wiki/File:Vierge_au_manteau_au_Puy-en-Velay._2.jpg"
+   },
+   {
+    "titre": "Une bête à visage humain",
+    "origine": "*Vaticinia de summis pontificibus*, Boston Public Library, publié sur Wikimedia Commons",
+    "licence": "domaine public",
+    "lien": ""
+   },
+   {
+    "titre": "Une assemblée de docteurs à l’université de Paris",
+    "origine": "Étienne Colaud, XVIe siècle, Bibliothèque nationale de France (Gallica)",
+    "licence": "domaine public",
+    "lien": "https://commons.wikimedia.org/wiki/File:Meeting_of_doctors_at_the_university_of_Paris.jpg"
+   },
+   {
+    "titre": "Charles VI et son secrétaire Pierre Salmon",
+    "origine": "Attribué au Maître de la Mazarine, vers 1412-1415, Bibliothèque de Genève, Ms. fr. 165, fol. 7r (e-codices)",
+    "licence": "domaine public",
+    "lien": "https://commons.wikimedia.org/wiki/File:Biblioth%C3%A8que_de_Gen%C3%A8ve%2C_Ms._fr._165%2C_fol._007r_-_le_roi_Charles_VI_en_conversation_avec_son_secr%C3%A9taire_Pierre_Salmon.jpg"
+   },
+   {
+    "titre": "Grégoire XII",
+    "origine": "*Chronique de Nuremberg*, 1493, Rijksmuseum, Amsterdam",
+    "licence": "domaine public (CC0)",
+    "lien": "https://commons.wikimedia.org/wiki/File:Paus_Gregorius_XII_Gregorius_duodecimus_(titel_op_object)_Liber_Chronicarum_(serietitel)%2C_RP-P-2016-49-70-4.jpg"
+   },
+   {
+    "titre": "Pise",
+    "origine": "D’après un ouvrage de Jacopo Filippo Foresti, 1540",
+    "licence": "domaine public",
+    "lien": "https://commons.wikimedia.org/wiki/File:Pisa%2C_Foresti_Jacopo_Filippo%2C_1540.jpg"
+   },
+   {
+    "titre": "Sigismond de Luxembourg",
+    "origine": "Peut-être par Pisanello, vers 1433, Kunsthistorisches Museum, Vienne",
+    "licence": "domaine public",
+    "lien": "https://commons.wikimedia.org/wiki/File:Anonymous_-_Kaiser_Sigismund_(1369-1437)_-_GG_2630_-_Kunsthistorisches_Museum.jpg"
+   },
+   {
+    "titre": "Le couronnement du pape à Constance",
+    "origine": "Chronique d’Ulrich Richental, vers 1464, Rosgartenmuseum, Constance",
+    "licence": "domaine public",
+    "lien": "https://commons.wikimedia.org/wiki/File:Konstanzer_Richental_Chronik_Dem_Papst_wird_von_zwei_Bisch%C3%B6fen_die_Tiara_aufgesetzt_103r.jpg"
+   },
+   {
+    "titre": "La cathédrale de Laon",
+    "origine": "Photographie de Renhour48, 2024",
+    "licence": "CC0, libre de droits",
+    "lien": "https://commons.wikimedia.org/wiki/File:Cath%C3%A9rale_de_Laon_-_Int%C3%A9rieur_A.jpg"
+   }
+  ],
+  "polices": "Les caractères sont ceux de Linux Libertine, sous licence libre SIL Open Font License.",
+  "miseAJour": "5 décembre 2026"
+ }
 };
