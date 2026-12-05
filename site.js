@@ -7,6 +7,9 @@
   const { echapper, typo, lienSur, sansAccent, paragraphes, separerRenvois, figure, romain } = window.Outils;
   let page = document.body.dataset.page;
   let surHash = null; // ce que fait la page affichee quand l'adresse change apres #
+  // Adresse de la page affichee. Elle differe de la barre d'adresse quand le site,
+  // ouvert depuis le disque, change de page en plein ecran.
+  let ici = new URL(location.href);
   const chapitres = C.recit.chapitres;
   const adresse = i => `chapitre.html?n=${i + 1}`;
   const prose = t => paragraphes(t).map(p => `<p>${typo(p)}</p>`).join("");
@@ -64,7 +67,7 @@
 
   // Le parchemin ne se deroule qu'a la premiere visite de chaque page.
   function deroulerUneFois() {
-    const cle = `deroule ${location.pathname}${location.search}`;
+    const cle = `deroule ${ici.pathname}${ici.search}`;
     try {
       if (sessionStorage.getItem(cle)) return false;
       sessionStorage.setItem(cle, "1");
@@ -118,7 +121,7 @@
 
   function chapitre() {
     if (!chapitres.length) { location.replace("recit.html"); return; }
-    const demande = parseInt(new URLSearchParams(location.search).get("n"), 10) - 1;
+    const demande = parseInt(new URLSearchParams(ici.search).get("n"), 10) - 1;
     const i = chapitres[demande] ? demande : 0, c = chapitres[i], suivant = chapitres[i + 1];
     document.title = `${c.annee}. ${c.titre}`;
     document.documentElement.dataset.fond = c.couleur || "";
@@ -190,7 +193,7 @@
     }
 
     function viser() {
-      const cible = location.hash && document.getElementById(location.hash.slice(1));
+      const cible = ici.hash && document.getElementById(decodeURIComponent(ici.hash.slice(1)));
       if (!cible || !cible.classList.contains("notice")) return;
       res.querySelectorAll(".visee").forEach(x => x.classList.remove("visee"));
       cible.classList.add("visee");
@@ -226,7 +229,7 @@
   // Titres des pages, quand elles sont reconstruites sur place (le chapitre donne le sien).
   const TITRES = { index: "Hélène Millet, historienne", recit: "Le Grand Schisme d’Occident, Hélène Millet", parcours: "Le parcours d’Hélène Millet", bibliotheque: "La bibliothèque d’Hélène Millet", mentions: "Mentions légales et crédits, Hélène Millet" };
   const nomDePage = url => (url.pathname.match(/\/(?:(index|recit|chapitre|parcours|bibliotheque|mentions)\.html)?$/) || [])[1] ?? (/\/$/.test(url.pathname) ? "index" : null);
-  let adresseAffichee = location.pathname + location.search;
+  const chemin = u => u.pathname + u.search;
 
   function montrer(nom) {
     page = nom;
@@ -234,7 +237,6 @@
     delete document.documentElement.dataset.fond;
     if (TITRES[nom]) document.title = TITRES[nom];
     surHash = null;
-    adresseAffichee = location.pathname + location.search;
     cadre();
     PAGES[nom]();
   }
@@ -247,19 +249,29 @@
     if (!lien || lien.target) return;
     const url = new URL(lien.href, location.href), nom = nomDePage(url);
     if (url.origin !== location.origin || !nom) return;
-    if (url.pathname + url.search === location.pathname + location.search && url.hash) return;
+    if (chemin(url) === chemin(ici) && url.hash) {
+      // Simple saut dans la page affichee ; le navigateur s'en charge si la barre d'adresse est a jour.
+      if (chemin(location) === chemin(ici)) return;
+      e.preventDefault();
+      ici = url;
+      surHash?.();
+      return;
+    }
     e.preventDefault();
     history.scrollRestoration = "manual";
-    try { history.pushState(null, "", url.href); } catch { location.href = url.href; return; }
+    // Ouvert depuis le disque, le navigateur refuse de changer l'adresse : on change la page quand meme.
+    try { history.pushState(null, "", url.href); ici = new URL(location.href); } catch { ici = url; }
     montrer(nom);
     if (!url.hash) scrollTo(0, 0);
   });
   addEventListener("popstate", () => {
-    if (location.pathname + location.search === adresseAffichee) return; // simple changement apres #, deja traite
-    const nom = nomDePage(location);
+    const avant = ici;
+    ici = new URL(location.href);
+    if (chemin(ici) === chemin(avant)) return; // simple changement apres #, traite par hashchange
+    const nom = nomDePage(ici);
     if (nom) { montrer(nom); scrollTo(0, 0); } else location.reload();
   });
-  addEventListener("hashchange", () => surHash?.());
+  addEventListener("hashchange", () => { ici = new URL(location.href); surHash?.(); });
 
   PleinEcran.suivre();
   faireTourner();
