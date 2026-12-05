@@ -191,6 +191,11 @@ window.CONTENU = {
     "texte": "Elle lance les *Fasti Ecclesiae Gallicanae*, qu’elle dirige pendant vingt ans."
    },
    {
+    "annee": "1991",
+    "titre": "Il faut apprivoiser la souris !",
+    "texte": "Formation intensive et hilarante au maniement de ce nouvel objet du diable par son gendre."
+   },
+   {
     "annee": "2004",
     "titre": "Le pape aux ours",
     "texte": "Elle raconte l’histoire d’un livre de prophéties illustré, où les papes côtoient des ours et des bêtes étranges. {O7bis}"
