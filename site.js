@@ -144,13 +144,18 @@
 
   function parcours() {
     const p = C.parcours;
-    const etape = e => { const s = separerRenvois(e.texte); return `<li><span class="an">${typo(e.annee)}</span><div><h2>${typo(e.titre)}</h2><p>${typo(s.texte)}</p>${renvois(s.renvois)}</div></li>`; };
+    // L'etape qui parle des Fasti renvoie aussi a leur partie, plus bas dans la page.
+    const versFasti = e => /Fasti/.test(e.texte) ? `<a class="vers-fasti" href="#fasti">Les volumes des Fasti, plus bas</a>` : "";
+    const etape = e => { const s = separerRenvois(e.texte); return `<li><span class="an">${typo(e.annee)}</span><div><h2>${typo(e.titre)}</h2><p>${typo(s.texte)}</p>${renvois(s.renvois)}${versFasti(e)}</div></li>`; };
+    const volume = f => { const l = lienSur(f.lien); const nom = typo(f.diocese); return `<li><strong>${l ? `<a href="${echapper(l)}"${AILLEURS}>${nom}</a>` : nom}</strong><span>${typo(f.auteurs)}, ${typo(f.annee)}</span></li>`; };
+    const liensFasti = (p.fastiLiens || []).map(x => ({ titre: x.titre, lien: lienSur(x.lien) })).filter(x => x.lien);
+    const pourAllerPlusLoin = liensFasti.length ? `<ul class="liens-fasti">${liensFasti.map(x => `<li><a href="${echapper(x.lien)}"${AILLEURS}>${typo(x.titre)}</a></li>`).join("")}</ul>` : "";
     const hommage = h => { const l = lienSur(h.lien); return `<li><cite>${typo(h.titre)}</cite>, ${typo(h.annee)}. ${typo(h.texte)}${l ? ` <a href="${echapper(l)}"${AILLEURS}>Lire en ligne</a>` : ""}</li>`; };
     main.innerHTML = `
       ${rouleau(`<header class="titre-page"><h1>${typo(p.titre)}</h1>${prose(p.intro)}</header>
       <div class="vie">${figure(p.image, p.legende)}<ol class="etapes">${p.etapes.map(etape).join("")}</ol></div>`)}
-      <section class="fasti"><div><h2>${typo(p.fastiTitre)}</h2>${prose(p.fastiTexte)}</div>
-        <ol>${p.fasti.map(f => `<li><strong>${typo(f.diocese)}</strong><span>${typo(f.auteurs)}, ${typo(f.annee)}</span></li>`).join("")}</ol></section>
+      <section class="fasti" id="fasti"><div><h2>${typo(p.fastiTitre)}</h2>${prose(p.fastiTexte)}${pourAllerPlusLoin}</div>
+        <ol>${p.fasti.map(volume).join("")}</ol></section>
       <section class="hommages"><h2>${typo(p.hommagesTitre)}</h2><ul>${p.hommages.map(hommage).join("")}</ul></section>`;
   }
 

@@ -188,7 +188,7 @@ window.CONTENU = {
    {
     "annee": "1990",
     "titre": "La naissance des Fasti",
-    "texte": "Elle lance les *Fasti Ecclesiae Gallicanae*, qu’elle dirige pendant vingt ans."
+    "texte": "Elle lance les *Fasti Ecclesiae Gallicanae*, qu’elle dirige pendant vingt ans. {A12}"
    },
    {
     "annee": "1991",
@@ -227,67 +227,79 @@ window.CONTENU = {
    }
   ],
   "fastiTitre": "Les Fasti Ecclesiae Gallicanae",
-  "fastiTexte": "Qui étaient les évêques, les dignitaires et les chanoines de France entre 1200 et 1500 ? Cette collection répond diocèse par diocèse, avec une notice pour chacun. Hélène Millet en a dirigé les douze premiers volumes.",
+  "fastiTexte": "Qui étaient les évêques, les dignitaires et les chanoines de France entre 1200 et 1500 ? Cette collection répond diocèse par diocèse, avec une notice pour chacun. Hélène Millet en a dirigé les douze premiers volumes.\n\nElle lance le programme en 1990, dans la lignée de la *Gallia Christiana*, la grande histoire des diocèses de France entreprise au XVIIe siècle. L’ambition est immense : couvrir les 147 diocèses du territoire de la France actuelle. Chaque volume présente les institutions d’un diocèse et la carrière de tous ses chanoines. Ces notices nourrissent aussi une base de données ouverte à tous, qui réunissait déjà plus de treize mille personnes en 2011.\n\nAprès elle, Vincent Tabbagh, Jean-Michel Matz puis Thierry Pécout ont pris la direction du programme. La collection compte aujourd’hui plus de vingt volumes, et des entreprises semblables ont vu le jour au Portugal et en Hongrie.",
   "fasti": [
    {
     "diocese": "Amiens",
     "auteurs": "Pierre Desportes et Hélène Millet",
-    "annee": "1996"
+    "annee": "1996",
+    "lien": "https://www.brepols.net/products/IS-9782503504476-1"
    },
    {
     "diocese": "Rouen",
     "auteurs": "Vincent Tabbagh",
-    "annee": "1998"
+    "annee": "1998",
+    "lien": "https://www.brepols.net/products/IS-9782503506388-1"
    },
    {
     "diocese": "Reims",
     "auteurs": "Pierre Desportes",
-    "annee": "1998"
+    "annee": "1998",
+    "lien": "https://www.brepols.net/products/IS-9782503507637-1"
    },
    {
     "diocese": "Besançon",
     "auteurs": "Henri Hours",
-    "annee": "1999"
+    "annee": "1999",
+    "lien": "https://www.brepols.net/products/IS-9782503508924-1"
    },
    {
     "diocese": "Agen",
     "auteurs": "Fabrice Ryckebusch",
-    "annee": "2001"
+    "annee": "2001",
+    "lien": "https://www.brepols.net/products/IS-9782503510095-1"
    },
    {
     "diocese": "Rodez",
     "auteurs": "Matthieu Desachy",
-    "annee": "2002"
+    "annee": "2002",
+    "lien": "https://www.brepols.net/products/IS-9782503522067-1"
    },
    {
     "diocese": "Angers",
     "auteurs": "Jean-Michel Matz et François Comte",
-    "annee": "2003"
+    "annee": "2003",
+    "lien": "https://www.brepols.net/products/IS-9782503511719-1"
    },
    {
     "diocese": "Mende",
     "auteurs": "Philippe Maurice",
-    "annee": "2004"
+    "annee": "2004",
+    "lien": "https://www.brepols.net/products/IS-9782503521596-1"
    },
    {
     "diocese": "Sées",
-    "auteurs": "Françoise Loddé, Pierre Desportes et Laurent Vallière",
-    "annee": "2005"
+    "auteurs": "Pierre Desportes, Jean-Pascal Foucher, Françoise Loddé et Laurent Vallière",
+    "annee": "2005",
+    "lien": "https://www.brepols.net/products/IS-9782503518237-1"
    },
    {
     "diocese": "Poitiers",
     "auteurs": "Laurent Vallière",
-    "annee": "2008"
+    "annee": "2008",
+    "lien": "https://www.brepols.net/products/IS-9782503528243-1"
    },
    {
     "diocese": "Sens",
     "auteurs": "Vincent Tabbagh",
-    "annee": "2009"
+    "annee": "2009",
+    "lien": "https://www.brepols.net/products/IS-9782503533582-1"
    },
    {
     "diocese": "Autun",
     "auteurs": "Jacques Madignier",
-    "annee": "2010"
+    "annee": "2010",
+    "lien": "https://www.brepols.net/products/IS-9782503535715-1"
    }
   ],
   "hommagesTitre": "Les livres écrits en son honneur",
@@ -303,6 +315,16 @@ window.CONTENU = {
     "titre": "Église et État, Église ou État ? Les clercs et la genèse de l’État moderne",
     "texte": "Actes de la conférence de Bourges, sous la direction de Christine Barralis, Jean-Patrice Boudet, Fabrice Delivré et Jean-Philippe Genet.",
     "lien": "https://books.openedition.org/psorbonne/3516"
+   }
+  ],
+  "fastiLiens": [
+   {
+    "titre": "La base de données des Fasti",
+    "lien": "https://fasti.huma-num.fr/"
+   },
+   {
+    "titre": "Les Fasti sur Wikipédia",
+    "lien": "https://fr.wikipedia.org/wiki/Fasti_Ecclesi%C3%A6_Gallican%C3%A6"
    }
   ]
  },
@@ -1837,7 +1859,7 @@ window.CONTENU = {
     "Chanoines et clergé"
    ],
    "resume": "",
-   "lien": ""
+   "lien": "https://doi.org/10.1484/J.RM.2.305479"
   },
   {
    "id": "A13",
@@ -2108,6 +2130,21 @@ window.CONTENU = {
    ],
    "resume": "",
    "lien": ""
+  },
+  {
+   "id": "C80",
+   "type": "contribution",
+   "annee": 2011,
+   "titre": "Présentation générale du programme *Fasti Ecclesiae Gallicanae*",
+   "reference": "Dans La construction de la mémoire : de l’hommage posthume à la prosopographie, H. Bresc dir., Actes du 134e congrès national des sociétés historiques et scientifiques, Bordeaux, 2009, Paris, 2011, p. 7-14",
+   "coauteurs": [
+    "Vincent Tabbagh"
+   ],
+   "themes": [
+    "Chanoines et clergé"
+   ],
+   "resume": "",
+   "lien": "https://www.persee.fr/doc/acths_1764-7355_2011_act_134_5_2016"
   }
  ],
  "mentions": {

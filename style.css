@@ -163,6 +163,10 @@ html { scroll-padding-top: calc(var(--haut-entete, 0px) + 1rem); }
 .fasti ol { columns: 2; column-gap: 3rem; }
 .fasti li { break-inside: avoid; padding-bottom: 1rem; line-height: 1.3; }
 .fasti strong { display: block; font: 400 1.6rem/1.2 var(--titre); } .fasti span { font-size: 1.1rem; }
+.fasti a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.fasti a:hover { text-decoration-thickness: 2px; }
+.liens-fasti { list-style: none; padding: 0; margin: 1.6rem 0 0; } .liens-fasti li { margin-top: .5rem; font-size: 1.1rem; }
+.vers-fasti { display: inline-block; margin-top: .5rem; font-size: 1rem; color: var(--vert); }
 .hommages { padding: 4.5rem var(--marge); } .hommages h2 { margin-bottom: 1.4rem; } .hommages li { max-width: 44em; margin-bottom: 1rem; }
 
 @media (max-width: 1250px) {
