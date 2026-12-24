@@ -226,9 +226,37 @@ window.CONTENU = {
     "texte": "Elle livre l’esquisse des conclusions de toute une vie de recherche. {C79}"
    }
   ],
-  "fastiTitre": "Les Fasti Ecclesiae Gallicanae",
-  "fastiTexte": "Qui étaient les évêques, les dignitaires et les chanoines de France entre 1200 et 1500 ? Cette collection répond diocèse par diocèse, avec une notice pour chacun. Hélène Millet en a dirigé les douze premiers volumes.\n\nElle lance le programme en 1990, dans la lignée de la *Gallia Christiana*, la grande histoire des diocèses de France entreprise au XVIIe siècle. L’ambition est immense : couvrir les 147 diocèses du territoire de la France actuelle. Chaque volume présente les institutions d’un diocèse et la carrière de tous ses chanoines. Ces notices nourrissent aussi une base de données ouverte à tous, qui réunissait déjà plus de treize mille personnes en 2011.\n\nAprès elle, Vincent Tabbagh, Jean-Michel Matz puis Thierry Pécout ont pris la direction du programme. La collection compte aujourd’hui plus de vingt volumes, et des entreprises semblables ont vu le jour au Portugal et en Hongrie.",
-  "fasti": [
+  "hommagesTitre": "Les livres écrits en son honneur",
+  "hommages": [
+   {
+    "annee": "2010",
+    "titre": "Les collégiales et la ville dans la province ecclésiastique de Reims (IXe-XVIe siècles)",
+    "texte": "Actes du colloque d’Amiens-Beauvais, sous la direction de Roselyne Le Bourgeois, Anne Massoni et Pascal Montaubin.",
+    "lien": ""
+   },
+   {
+    "annee": "2014",
+    "titre": "Église et État, Église ou État ? Les clercs et la genèse de l’État moderne",
+    "texte": "Actes de la conférence de Bourges, sous la direction de Christine Barralis, Jean-Patrice Boudet, Fabrice Delivré et Jean-Philippe Genet.",
+    "lien": "https://books.openedition.org/psorbonne/3516"
+   }
+  ]
+ },
+ "fasti": {
+  "titre": "Les Fasti Ecclesiae Gallicanae",
+  "texte": "Qui étaient les évêques, les dignitaires et les chanoines de France entre 1200 et 1500 ? Cette collection répond diocèse par diocèse, avec une notice pour chacun. Hélène Millet en a dirigé les douze premiers volumes.\n\nElle fonde l’équipe en juin 1990, dans la lignée de la *Gallia Christiana*, la grande histoire des diocèses de France entreprise au XVIIe siècle. Pierre Desportes la rejoint en 1993. L’ambition est immense : couvrir les 147 diocèses du territoire de la France actuelle. Chaque volume présente les institutions d’un diocèse et la carrière de tous ses chanoines. Ces notices nourrissent aussi une base de données ouverte à tous, qui réunissait déjà plus de treize mille personnes en 2011.\n\nPour faire vivre ce chantier, elle anime aussi les groupements de recherche qui l’accueillent. Elle succède à André Vauchez à la tête du groupement Gerson, puis codirige avec Nicole Bériou, de 2002 à 2009, le groupement SALVE, consacré aux sources, aux acteurs et aux lieux de la vie religieuse au Moyen Âge.\n\nAprès elle, Vincent Tabbagh, Jean-Michel Matz puis Thierry Pécout ont pris la direction du programme. La collection compte aujourd’hui plus de vingt volumes, des entreprises semblables ont vu le jour au Portugal et en Hongrie, et les chercheurs des Fasti se retrouvent toujours chaque année pour une journée d’étude.",
+  "liens": [
+   {
+    "titre": "Le site officiel des Fasti",
+    "lien": "https://fasti.huma-num.fr/"
+   },
+   {
+    "titre": "Les Fasti sur Wikipédia",
+    "lien": "https://fr.wikipedia.org/wiki/Fasti_Ecclesi%C3%A6_Gallican%C3%A6"
+   }
+  ],
+  "volumesTitre": "Les douze volumes parus sous sa direction",
+  "volumes": [
    {
     "diocese": "Amiens",
     "auteurs": "Pierre Desportes et Hélène Millet",
@@ -302,31 +330,7 @@ window.CONTENU = {
     "lien": "https://www.brepols.net/products/IS-9782503535715-1"
    }
   ],
-  "hommagesTitre": "Les livres écrits en son honneur",
-  "hommages": [
-   {
-    "annee": "2010",
-    "titre": "Les collégiales et la ville dans la province ecclésiastique de Reims (IXe-XVIe siècles)",
-    "texte": "Actes du colloque d’Amiens-Beauvais, sous la direction de Roselyne Le Bourgeois, Anne Massoni et Pascal Montaubin.",
-    "lien": ""
-   },
-   {
-    "annee": "2014",
-    "titre": "Église et État, Église ou État ? Les clercs et la genèse de l’État moderne",
-    "texte": "Actes de la conférence de Bourges, sous la direction de Christine Barralis, Jean-Patrice Boudet, Fabrice Delivré et Jean-Philippe Genet.",
-    "lien": "https://books.openedition.org/psorbonne/3516"
-   }
-  ],
-  "fastiLiens": [
-   {
-    "titre": "La base de données des Fasti",
-    "lien": "https://fasti.huma-num.fr/"
-   },
-   {
-    "titre": "Les Fasti sur Wikipédia",
-    "lien": "https://fr.wikipedia.org/wiki/Fasti_Ecclesi%C3%A6_Gallican%C3%A6"
-   }
-  ]
+  "ecritsTitre": "Ses écrits sur les Fasti"
  },
  "bibliotheque": {
   "titre": "La bibliothèque",
@@ -2145,6 +2149,20 @@ window.CONTENU = {
    ],
    "resume": "",
    "lien": "https://www.persee.fr/doc/acths_1764-7355_2011_act_134_5_2016"
+  },
+  {
+   "id": "D5",
+   "type": "autre",
+   "annee": 1996,
+   "titre": "Présentation de la collection des *Fasti Ecclesiae Gallicanae*",
+   "reference": "Dans H. Millet et P. Desportes, Diocèse d’Amiens, Fasti Ecclesiae Gallicanae, t. 1, Turnhout, 1996, p. IX-X",
+   "coauteurs": [],
+   "themes": [
+    "Chanoines et clergé",
+    "Hommages et préfaces"
+   ],
+   "resume": "",
+   "lien": ""
   }
  ],
  "mentions": {

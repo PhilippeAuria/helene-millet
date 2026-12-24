@@ -17,7 +17,7 @@
   const AILLEURS = ' target="_blank" rel="noopener"';
 
   function cadre() {
-    const menu = [["recit", "Le récit"], ["bibliotheque", "La bibliothèque"], ["parcours", "Son parcours"]];
+    const menu = [["recit", "Le récit"], ["bibliotheque", "La bibliothèque"], ["parcours", "Son parcours"], ["fasti", "Les Fasti"]];
     const courant = page === "chapitre" ? "recit" : page;
     const bouton = PleinEcran.possible() ? `<button type="button" class="plein-ecran">${PleinEcran.libelle()}</button>` : "";
     document.querySelector(".entete").innerHTML = `<a class="nom" href="index.html">${typo(C.accueil.nom)}</a><nav aria-label="Pages du site">${menu.map(([p, t]) => `<a href="${p}.html"${p === courant ? ' aria-current="page"' : ""}>${t}</a>`).join("")}${bouton}</nav>`;
@@ -144,18 +144,13 @@
 
   function parcours() {
     const p = C.parcours;
-    // L'etape qui parle des Fasti renvoie aussi a leur partie, plus bas dans la page.
-    const versFasti = e => /Fasti/.test(e.texte) ? `<a class="vers-fasti" href="#fasti">Les volumes des Fasti, plus bas</a>` : "";
+    // L'etape qui parle des Fasti renvoie aussi a leur page.
+    const versFasti = e => /Fasti/.test(e.texte) ? `<a class="vers-fasti" href="fasti.html">${typo(C.fasti?.titre || "Les Fasti")}</a>` : "";
     const etape = e => { const s = separerRenvois(e.texte); return `<li><span class="an">${typo(e.annee)}</span><div><h2>${typo(e.titre)}</h2><p>${typo(s.texte)}</p>${renvois(s.renvois)}${versFasti(e)}</div></li>`; };
-    const volume = f => { const l = lienSur(f.lien); const nom = typo(f.diocese); return `<li><strong>${l ? `<a href="${echapper(l)}"${AILLEURS}>${nom}</a>` : nom}</strong><span>${typo(f.auteurs)}, ${typo(f.annee)}</span></li>`; };
-    const liensFasti = (p.fastiLiens || []).map(x => ({ titre: x.titre, lien: lienSur(x.lien) })).filter(x => x.lien);
-    const pourAllerPlusLoin = liensFasti.length ? `<ul class="liens-fasti">${liensFasti.map(x => `<li><a href="${echapper(x.lien)}"${AILLEURS}>${typo(x.titre)}</a></li>`).join("")}</ul>` : "";
     const hommage = h => { const l = lienSur(h.lien); return `<li><cite>${typo(h.titre)}</cite>, ${typo(h.annee)}. ${typo(h.texte)}${l ? ` <a href="${echapper(l)}"${AILLEURS}>Lire en ligne</a>` : ""}</li>`; };
     main.innerHTML = `
       ${rouleau(`<header class="titre-page"><h1>${typo(p.titre)}</h1>${prose(p.intro)}</header>
       <div class="vie">${figure(p.image, p.legende)}<ol class="etapes">${p.etapes.map(etape).join("")}</ol></div>`)}
-      <section class="fasti" id="fasti"><div><h2>${typo(p.fastiTitre)}</h2>${prose(p.fastiTexte)}${pourAllerPlusLoin}</div>
-        <ol>${p.fasti.map(volume).join("")}</ol></section>
       <section class="hommages"><h2>${typo(p.hommagesTitre)}</h2><ul>${p.hommages.map(hommage).join("")}</ul></section>`;
   }
 
@@ -219,6 +214,22 @@
   }
 
   // Mentions legales : editeur, hebergeur, droits, credits des images, donnees personnelles.
+  // Les Fasti : la collection qu'elle a fondee, ses volumes et ce qu'elle en a ecrit.
+  function fasti() {
+    const f = C.fasti || {};
+    const volume = v => { const l = lienSur(v.lien); const nom = typo(v.diocese); return `<li><strong>${l ? `<a href="${echapper(l)}"${AILLEURS}>${nom}</a>` : nom}</strong><span>${typo(v.auteurs)}, ${typo(v.annee)}</span></li>`; };
+    const liens = (f.liens || []).map(x => ({ titre: x.titre, lien: lienSur(x.lien) })).filter(x => x.lien);
+    // Ses ecrits sur les Fasti sont pris dans la bibliotheque : leur titre ou leur reference les nomme.
+    const ecrits = C.publications.filter(x => /Fast/i.test(`${x.titre} ${x.reference}`)).sort((a, b) => a.annee - b.annee);
+    const ecrit = x => `<li><a href="bibliotheque.html#${echapper(x.id)}"><span class="an">${echapper(x.annee)}</span> <cite>${typo(x.titre)}</cite></a></li>`;
+    main.innerHTML = rouleau(`<header class="titre-page"><h1>${typo(f.titre)}</h1></header>
+      <div class="page-fasti">
+        <div class="texte-fasti">${prose(f.texte)}${liens.length ? `<ul class="liens-fasti">${liens.map(x => `<li><a href="${echapper(x.lien)}"${AILLEURS}>${typo(x.titre)}</a></li>`).join("")}</ul>` : ""}</div>
+        ${(f.volumes || []).length ? `<section class="volumes"><h2>${typo(f.volumesTitre)}</h2><ol>${f.volumes.map(volume).join("")}</ol></section>` : ""}
+        ${ecrits.length ? `<section class="ecrits"><h2>${typo(f.ecritsTitre)}</h2><ul>${ecrits.map(ecrit).join("")}</ul></section>` : ""}
+      </div>`);
+  }
+
   function mentions() {
     const m = C.mentions || {};
     const bloc = (titre, contenu) => (contenu ? `<section><h2>${titre}</h2>${contenu}</section>` : "");
@@ -235,10 +246,10 @@
       </div>`);
   }
 
-  const PAGES = { index: accueil, recit, chapitre, parcours, bibliotheque, mentions };
+  const PAGES = { index: accueil, recit, chapitre, parcours, fasti, bibliotheque, mentions };
   // Titres des pages, quand elles sont reconstruites sur place (le chapitre donne le sien).
-  const TITRES = { index: "Hélène Millet, historienne", recit: "Le Grand Schisme d’Occident, Hélène Millet", parcours: "Le parcours d’Hélène Millet", bibliotheque: "La bibliothèque d’Hélène Millet", mentions: "Mentions légales et crédits, Hélène Millet" };
-  const nomDePage = url => (url.pathname.match(/\/(?:(index|recit|chapitre|parcours|bibliotheque|mentions)\.html)?$/) || [])[1] ?? (/\/$/.test(url.pathname) ? "index" : null);
+  const TITRES = { index: "Hélène Millet, historienne", recit: "Le Grand Schisme d’Occident, Hélène Millet", parcours: "Le parcours d’Hélène Millet", fasti: "Les Fasti Ecclesiae Gallicanae, Hélène Millet", bibliotheque: "La bibliothèque d’Hélène Millet", mentions: "Mentions légales et crédits, Hélène Millet" };
+  const nomDePage = url => (url.pathname.match(/\/(?:(index|recit|chapitre|parcours|fasti|bibliotheque|mentions)\.html)?$/) || [])[1] ?? (/\/$/.test(url.pathname) ? "index" : null);
   const chemin = u => u.pathname + u.search;
 
   function montrer(nom) {

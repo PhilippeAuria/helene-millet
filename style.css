@@ -158,14 +158,20 @@ html { scroll-padding-top: calc(var(--haut-entete, 0px) + 1rem); }
 .vie .planche { position: sticky; top: 1.5rem; align-self: start; }
 .etapes li { display: grid; grid-template-columns: 6rem minmax(0, 32em); gap: 0 1.2rem; margin-bottom: 2.4rem; }
 .etapes .an { font-size: 2rem; line-height: 1.1; } .etapes h2 { font-size: 2rem; margin-bottom: .4rem; } .etapes p { margin: 0; }
-.fasti { background: var(--vert); color: #fff; padding: 4.5rem var(--marge); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem 5vw; }
-.fasti h2 { margin-bottom: 1.2rem; }
-.fasti ol { columns: 2; column-gap: 3rem; }
-.fasti li { break-inside: avoid; padding-bottom: 1rem; line-height: 1.3; }
-.fasti strong { display: block; font: 400 1.6rem/1.2 var(--titre); } .fasti span { font-size: 1.1rem; }
-.fasti a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
-.fasti a:hover { text-decoration-thickness: 2px; }
+/* La page des Fasti, dans le parchemin */
+.page-fasti { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2.5rem 4.5rem; }
+.texte-fasti { grid-row: span 2; max-width: 36em; }
+.page-fasti h2 { font-size: 1.7rem; color: var(--rubrique); margin-bottom: 1rem; }
+.page-fasti a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.page-fasti a:hover { color: var(--rubrique); text-decoration-thickness: 2px; }
 .liens-fasti { list-style: none; padding: 0; margin: 1.6rem 0 0; } .liens-fasti li { margin-top: .5rem; font-size: 1.1rem; }
+.volumes ol { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 2rem; }
+.volumes li { break-inside: avoid; padding-bottom: .9rem; line-height: 1.3; }
+.volumes strong { display: block; font: 400 1.45rem/1.2 var(--titre); } .volumes span { font-size: 1.02rem; color: var(--doux); }
+.ecrits ul { list-style: none; padding: 0; margin: 0; }
+.ecrits li { padding: .45rem 0; line-height: 1.35; } .ecrits li + li { border-top: 1px dotted #94733a55; }
+.ecrits a { text-decoration: none; } .ecrits a:hover cite { text-decoration: underline; }
+.ecrits .an { color: var(--rubrique); margin-right: .4rem; }
 .vers-fasti { display: inline-block; margin-top: .5rem; font-size: 1rem; color: var(--vert); }
 .hommages { padding: 4.5rem var(--marge); } .hommages h2 { margin-bottom: 1.4rem; } .hommages li { max-width: 44em; margin-bottom: 1rem; }
 
@@ -175,7 +181,7 @@ html { scroll-padding-top: calc(var(--haut-entete, 0px) + 1rem); }
 }
 @media (max-width: 800px) {
   body { font-size: 1.2rem; }
-  .chapitre, .vie, .fasti, .presentation, .presentation.avec-portrait { grid-template-columns: minmax(0, 1fr); }
+  .chapitre, .vie, .page-fasti, .presentation, .presentation.avec-portrait { grid-template-columns: minmax(0, 1fr); }
   .chapitre .planche, .vie .planche { position: static; }
   .planche img { margin: 0 auto; max-height: 75vh; } .chapitre .planche figcaption { text-align: left; }
   .presentation { padding-block: 3rem; } .presentation .texte, .titre-page p { font-size: 1.35rem; }
@@ -184,7 +190,7 @@ html { scroll-padding-top: calc(var(--haut-entete, 0px) + 1rem); }
   .titre-page { padding-block: 2rem; }
   .recherche { grid-template-columns: 1fr; } .recherche .case, .recherche button { grid-column: 1; text-align: left; }
   .notice, .etapes li { grid-template-columns: 1fr; }
-  .fasti ol { columns: 1; }
+  .texte-fasti { grid-row: auto; }
   .frise { --nom: 0rem; } .lignee { grid-template-columns: 1fr; margin-top: .8rem; } .lignee h3 { color: var(--doux); font-size: 1.1rem; line-height: 1.2; }
   .regne { font-size: .95rem; } .piste:has(.court) { height: 5.2rem; } .regne.court span { bottom: 3rem; } .regne.commune span { left: auto; right: 0; } .papes input { width: calc(100% + 16px); margin-left: -8px; }
 }
@@ -268,7 +274,7 @@ img.vignette { border: 2px solid var(--dore); outline: 1px solid var(--dore-fonc
 @media (max-width: 800px) {
   .entete { padding-block: .5rem; row-gap: 0; }
   .entete .nom { font-size: 1.35rem; }
-  .entete nav { gap: 0 1.1rem; font-size: 1.05rem; }
+  .entete nav { gap: 0 .85rem; font-size: 1rem; }
   .plein-ecran { display: none; }
   .rouleau { margin-top: 1rem; }
   .rouleau .presentation { padding-top: 2.4rem; }
